@@ -17,7 +17,7 @@ against the business metric.
 | 3. Tag | A local LLM (Qwen 2.5 3B through Ollama: free, no limits, reproducible) codes each item against the taxonomy (`src/tagging.py`), 4 per call; values forced into the taxonomy; quotes kept only if verbatim, otherwise lifted deterministically from the source text | `data/processed/tagged.jsonl` |
 | 4. Themes | Stated needs and expectations are embedded locally (free) and clustered (k picked by silhouette); the LLM only names clusters. Verbatim claims pulled from UC documents | `themes.json`, `company_claims.jsonl` |
 | 5. Score | Opportunity areas (config.yaml) = reach x link to not returning x product influence x confidence; compared by category, city, household and acquisition channel | dashboard |
-| 6. Validate | 20-item golden set labelled by hand, blind; agreement and Cohen's kappa per field; corrections log. An AI review pass (`golden_review.csv`) is scored only until the hand labels exist | `docs/evidence_log.md` |
+| 6. Validate | 20-item golden set, agreement and Cohen's kappa per field; the labelling file records who filled it (`labelled_by`), so AI-filled numbers can never pass as hand labels; corrections log | `docs/evidence_log.md` |
 
 **Bias handling.** Negativity: Play Store is sampled evenly per star and reweighted to the app's public rating
 histogram, and every opportunity is also scored on non-negative posts only. Silent non-returners: household need
@@ -64,8 +64,8 @@ Optional inputs:
 **Labelling the golden set.** Open `data/golden/golden_set_to_label.csv`, fill every `human_` column using the
 values in `src/tagging.py` (TAXONOMY), without opening `golden_ai_tags.json`. Separate several reason codes with `;`.
 Log 2 to 3 cases where you rejected or corrected AI output in `data/golden/corrections.csv`.
-Until you do, `score_golden()` falls back to `data/golden/golden_review.csv` (an AI review pass) and says so on
-the Quality tab and in the evidence log; hand labels take priority the moment the blind file has values.
+The file currently carries the assistant's labels with `labelled_by` set, so the Quality tab and the evidence log
+report them as AI labels. Overwrite them with your own and clear `labelled_by` to get a hand-labelled number.
 
 ## Deploy (public link for mentors)
 

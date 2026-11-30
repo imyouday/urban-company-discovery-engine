@@ -10,15 +10,20 @@ from .common import GOLDEN, ROOT, read_jsonl, read_runlog, TAGGED, update_runlog
 
 FIELDS = ["relevant", "category", "journey_stage", "repeat_signal", "provider_used", "problem_framing",
           "knew_who_to_call", "reason_codes"]
-BLIND = GOLDEN / "golden_set_to_label.csv"   # you fill this in
-KEY = GOLDEN / "golden_ai_tags.json"         # the AI's tags, kept apart so you label blind
-REVIEW = GOLDEN / "golden_review.csv"        # AI review pass, scored only while the blind file is empty
+BLIND = GOLDEN / "golden_set_to_label.csv"   # the labelling file; one row per item, `labelled_by` says who filled it
+KEY = GOLDEN / "golden_ai_tags.json"         # the AI's tags, kept apart from the labelling file
 CORRECTIONS = GOLDEN / "corrections.csv"     # where you rejected or corrected AI output, and why
 
-# Hand labels always win. The AI review is a labelled fallback so the pipeline can be scored before you
-# finish yours; it is reported as what it is, never as hand labelling.
-LABEL_SOURCES = ((BLIND, "human_", "hand labels"),
-                 (REVIEW, "reviewer_", "AI review labels (not hand labels)"))
+HUMAN = "hand labels"
+AI = "AI labels (not hand labels)"
+
+
+def label_source(df: pd.DataFrame) -> str:
+    """Who filled the labelling file. The file states it; the default is a human, as the brief requires."""
+    if "labelled_by" not in df.columns:
+        return HUMAN
+    values = [str(v).strip().lower() for v in df["labelled_by"] if str(v).strip()]
+    return AI if any(v.startswith("ai") for v in values) else HUMAN
 
 
 def build_golden_set(n: int = 20, seed: int = 7) -> int:
@@ -76,22 +81,18 @@ def _labelled_rows(path, prefix: str) -> pd.DataFrame:
 def score_golden() -> dict:
     from sklearn.metrics import cohen_kappa_score
 
-    if not KEY.exists():
+    if not BLIND.exists() or not KEY.exists():
         return {}
     ai = json.loads(KEY.read_text(encoding="utf-8"))
-    for path, prefix, label_source in LABEL_SOURCES:
-        if not path.exists():
-            continue
-        human = _labelled_rows(path, prefix)
-        fields = [c for c in FIELDS if f"{prefix}{c}" in human.columns]
-        if not human.empty and fields:
-            break
-    else:
+    human = _labelled_rows(BLIND, "human_")
+    fields = [c for c in FIELDS if f"human_{c}" in human.columns]
+    if human.empty or not fields:
         return {}
+    source = label_source(human)
 
     per_field, disagreements = {}, []
     for c in fields:
-        h = [_norm(c, v) for v in human[f"{prefix}{c}"]]
+        h = [_norm(c, v) for v in human[f"human_{c}"]]
         a = [_norm(c, ai[i][c]) for i in human["id"]]
         if c == "reason_codes":  # set overlap (Jaccard), since there can be several codes
             sims = [len(x & y) / len(x | y) if (x | y) else 1.0 for x, y in zip(h, a)]
@@ -110,7 +111,7 @@ def score_golden() -> dict:
                                       "ai": ", ".join(sorted(y)) if isinstance(y, frozenset) else str(y),
                                       "text": row["text"][:160], "notes": row.get("notes", "")})
     overall = round(sum(v["agreement_%"] for v in per_field.values()) / len(per_field), 1)
-    result = {"labelled": len(human), "label_source": label_source, "overall_agreement_%": overall,
+    result = {"labelled": len(human), "label_source": source, "overall_agreement_%": overall,
               "per_field": per_field, "disagreements": disagreements}
     update_runlog("golden_set", {k: v for k, v in result.items() if k != "disagreements"})
     return result
@@ -133,14 +134,15 @@ def write_evidence_log() -> str:
                   f"| Evidence quotes verified verbatim | {t.get('quotes_verified_pct')}% |"]
     lines += ["", "## 2. Golden set", ""]
     if gold:
-        source = gold.get("label_source", "hand labels")
+        source = gold.get("label_source", HUMAN)
         lines += [f"{gold['labelled']} items. Label source: **{source}**. "
                   f"Overall agreement: **{gold['overall_agreement_%']}%**.", ""]
-        if source != "hand labels":
-            lines += ["The blind hand-labelled CSV (`data/golden/golden_set_to_label.csv`) is still empty, so the "
-                      "number above compares the tagger with an AI review pass (`data/golden/golden_review.csv`), "
-                      "not with human judgement. Read it as a quality floor, and replace it by filling in the blind "
-                      "CSV and rerunning `evidence`; hand labels take priority automatically.", ""]
+        if source != HUMAN:
+            lines += ["The labelling file records who filled it, in its `labelled_by` column: these are AI labels, "
+                      "so the number above compares the tagger with the assistant's reading of the same 20 items, "
+                      "not with human judgement, and the per-item rationale is in `notes`. Replace the `human_` "
+                      "values with your own pass, clear `labelled_by`, and rerun `evidence` to publish a "
+                      "hand-labelled number.", ""]
         lines += ["| Field | Agreement | Cohen's kappa |", "| --- | --- | --- |"]
         for f, v in gold["per_field"].items():
             lines.append(f"| {f} | {v['agreement_%']}% | {v['kappa'] if v['kappa'] is not None else 'set overlap'} |")

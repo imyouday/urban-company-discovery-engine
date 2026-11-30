@@ -18,9 +18,9 @@
 
 ## 2. Golden set
 
-20 items. Label source: **AI review labels (not hand labels)**. Overall agreement: **54.0%**.
+20 items. Label source: **AI labels (not hand labels)**. Overall agreement: **54.0%**.
 
-The blind hand-labelled CSV (`data/golden/golden_set_to_label.csv`) is still empty, so the number above compares the tagger with an AI review pass (`data/golden/golden_review.csv`), not with human judgement. Read it as a quality floor, and replace it by filling in the blind CSV and rerunning `evidence`; hand labels take priority automatically.
+The labelling file records who filled it, in its `labelled_by` column: these are AI labels, so the number above compares the tagger with the assistant's reading of the same 20 items, not with human judgement, and the per-item rationale is in `notes`. Replace the `human_` values with your own pass, clear `labelled_by`, and rerun `evidence` to publish a hand-labelled number.
 
 | Field | Agreement | Cohen's kappa |
 | --- | --- | --- |

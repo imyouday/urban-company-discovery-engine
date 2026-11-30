@@ -180,10 +180,10 @@ with tabs[4]:
             st.metric("Agreement with hand labels", f"{g['overall_agreement_%']}%", help=f"{g['labelled']} items")
         else:
             st.warning(
-                "These 20 items are labelled by the **AI reviewer**, not by hand: the blind CSV "
-                "`data/golden/golden_set_to_label.csv` is still empty. Fill it in and rerun "
-                "`python run_pipeline.py evidence`; hand labels take priority automatically.")
-            st.metric("Agreement with AI review labels", f"{g['overall_agreement_%']}%",
+                "These 20 items were labelled by the **AI assistant**, as recorded in the file's `labelled_by` "
+                "column — not by hand. Replace the `human_` values with your own pass, clear `labelled_by`, and "
+                "rerun `python run_pipeline.py evidence` to publish a hand-labelled number.")
+            st.metric("Agreement with AI labels", f"{g['overall_agreement_%']}%",
                       help=f"{g['labelled']} items, label source: {source}")
         st.dataframe(pd.DataFrame(g["per_field"]).T, width="stretch")
         st.subheader("Where the tags disagreed with the reviewer")
