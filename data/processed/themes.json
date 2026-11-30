@@ -1,0 +1,397 @@
+{
+  "silhouette": 0.5466897824296674,
+  "k": 12,
+  "themes": [
+    {
+      "theme_id": 1,
+      "name": "Customer Satisfaction Group",
+      "description": "Group of customers expressing high satisfaction and willingness to recommend services",
+      "step": "UC chosen",
+      "size": 21,
+      "item_ids": [
+        "appstore:153540157ea130a7",
+        "appstore:4456fbeb72a08105",
+        "appstore:4843cd30305f240c",
+        "appstore:49a7c11942a4619c",
+        "appstore:a78cbd182ae95aee",
+        "appstore:d3668a5f0914ef11",
+        "appstore:d80293cbf7139b97",
+        "appstore:dfcb15f2c7bd6613",
+        "appstore:e7ae227dc6b370e4",
+        "playstore:004eafce50016cf2",
+        "playstore:018080415b843e16",
+        "playstore:062f157117fe4771",
+        "playstore:1e00f2a42c8d1445",
+        "playstore:2d4b5434451157fe",
+        "playstore:659cd29ef077975d",
+        "playstore:95c0587658b0070c",
+        "playstore:b1662b12259db33e",
+        "playstore:c3ead78deba48934",
+        "playstore:c74e5517e0285a6a",
+        "playstore:d0ccdacf2eb89156",
+        "playstore:eb9fb5aa7420a9aa"
+      ],
+      "example_phrases": [
+        "post service expectation: fully satisfied",
+        "post service expectation: fully satisfied",
+        "post service expectation: fully satisfied",
+        "post service expectation: very satisfied and would recommend",
+        "post service expectation: very satisfied and would recommend",
+        "post service expectation: very satisfied and would recommend"
+      ],
+      "quotes": [
+        "The cleaning was done exceptionally well, and I am extremely satisfied with the results.",
+        "Excellent service! Extremely grateful for polite and professional experts at doorstep. Highly recommending Urban clap for solving everyday challenges.",
+        "I’ve been using Urban Company for quite some time now for a variety of services, including at-home salon services, home cleaning, carpentry and plumbing. Overall, I’ve had a very good experience.",
+        "It becomes very difficult for people who actually work to handle house cleaning tasks. Because of Urban Company, it has become very easy for us to book services whenever we need them.",
+        "Excellent work done Good work",
+        "Love Urban Company for all its services"
+      ],
+      "sources": [
+        "appstore",
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 4,
+      "name": "Home Service Expectations",
+      "description": "People seek reliable home services with clear expectations and satisfaction guarantees.",
+      "step": "UC chosen",
+      "size": 16,
+      "item_ids": [
+        "appstore:556fefed2994f3d9",
+        "appstore:8a1a5e467a44d505",
+        "appstore:9d72b4d5a1ca3111",
+        "appstore:d2b47e486132a68b",
+        "appstore:df1a58e12468133f",
+        "playstore:3d392beec203844b",
+        "playstore:484046270ad4f511",
+        "playstore:4fe424b299e33430",
+        "playstore:6293788289d65097",
+        "playstore:72d969d6a4509b64",
+        "playstore:83e5f6c3aac31f08",
+        "playstore:8fc105e6cf2eecb7",
+        "playstore:aab76c7c06b22695",
+        "playstore:aabbd5c8c1720000",
+        "playstore:bdd7f541b71e525a",
+        "playstore:bed5ceaa7ca85e9c"
+      ],
+      "example_phrases": [
+        "post service expectation: null",
+        "post service expectation: null",
+        "post service expectation: null",
+        "post service expectation: null",
+        "post service expectation: null",
+        "post service expectation: null"
+      ],
+      "quotes": [
+        "Great Service",
+        "Service",
+        "Incredible Experience with Body Spa – Ask for NengneiPhal!",
+        "Experience Excellent, it was an amazing experience",
+        "Love The App",
+        "In this app can you please add cooking for food options is best for users"
+      ],
+      "sources": [
+        "appstore",
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 2,
+      "name": "Home Services Hub",
+      "description": "People seeking reliable home repair and maintenance services in India",
+      "step": "UC chosen",
+      "size": 11,
+      "item_ids": [
+        "playstore:3d392beec203844b",
+        "playstore:484046270ad4f511",
+        "playstore:4fe424b299e33430",
+        "playstore:6293788289d65097",
+        "playstore:72d969d6a4509b64",
+        "playstore:83e5f6c3aac31f08",
+        "playstore:8fc105e6cf2eecb7",
+        "playstore:aab76c7c06b22695",
+        "playstore:aabbd5c8c1720000",
+        "playstore:bdd7f541b71e525a",
+        "playstore:bed5ceaa7ca85e9c"
+      ],
+      "example_phrases": [
+        "unmet need: null",
+        "unmet need: null",
+        "unmet need: null",
+        "unmet need: null",
+        "unmet need: null",
+        "unmet need: null"
+      ],
+      "quotes": [
+        "In this app can you please add cooking for food options is best for users",
+        "Sandhya Rani. fast excellent good work.",
+        "its worth it for our salon experience . The last one was the best. Thank you UC",
+        "best experience, so responsible and clear guidance.",
+        "could be better service",
+        "so far so good service has been fast and clean ."
+      ],
+      "sources": [
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 10,
+      "name": "Service Expectation Clarification",
+      "description": "Customers need clear information about what happens after the service is completed to avoid confusion and ensure satisfaction.",
+      "step": "UC considered",
+      "size": 8,
+      "item_ids": [
+        "appstore:3381dda487760e49",
+        "appstore:962005e8b750d350",
+        "playstore:489dd49dba87b15a",
+        "playstore:5d3931f4b4229a9e",
+        "playstore:7fbaf7c766b36d28",
+        "playstore:8eaa96e2dfbeac9a",
+        "playstore:b622c83f9a02d87a",
+        "playstore:d507d070b86d7992"
+      ],
+      "example_phrases": [
+        "post service expectation: what happens next",
+        "post service expectation: what happens next",
+        "post service expectation: what happens next",
+        "post service expectation: what happens next",
+        "post service expectation: what happens next",
+        "post service expectation: continue the same"
+      ],
+      "quotes": [
+        "Pl increase expert in Kalpataru park city , kolshet road.",
+        "Always UC do a great job",
+        "10/10, highly recommend",
+        "Urbanclap company is doing a great job very good and keep it up",
+        "now you have improved your service you will continue the same 🙏🏻",
+        "amount refunded. Good technician alotted, who solved the problem."
+      ],
+      "sources": [
+        "appstore",
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 5,
+      "name": "Hygiene and Professionalism Needs",
+      "description": "Customers prioritize cleanliness and professionalism in home services, especially when booking and fulfilling service requests.",
+      "step": "UC chosen",
+      "size": 7,
+      "item_ids": [
+        "appstore:5fd4622f1a76c0e0",
+        "appstore:ccde1a6905b417c0",
+        "playstore:4ec221fe3e572f1d",
+        "playstore:5dade79185a8a5c0",
+        "playstore:623bcf00521fdf91",
+        "playstore:b7415b10d33d04dc",
+        "playstore:b8af3837c6d71813"
+      ],
+      "example_phrases": [
+        "post service expectation: I expected a clean and hygienic service from Urban Company.",
+        "post service expectation: I expected a clean and hygienic service from Urban Company.",
+        "post service expectation: I expected a clean and hygienic service from Urban Company.",
+        "post service expectation: I expected a clean and hygienic service from Urban Company.",
+        "post service expectation: I will use Urban Company again",
+        "post service expectation: I would seriously reconsider using Urban Company again."
+      ],
+      "quotes": [
+        "Personnel reaches to you on time sometimes even before.",
+        "￼Good service I had an excellent experience with Urban Company.",
+        "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+        "Excellent service at an affordable price. Had a great experience!",
+        "excellent service provided",
+        "it's very nice experience ,step by step all process was hygenic and each n every step they inform us ..."
+      ],
+      "sources": [
+        "appstore",
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 6,
+      "name": "Clean Bathroom & Water Purifier Needs",
+      "description": "Customers need thorough cleaning services and reliable water purifiers for their homes.",
+      "step": "UC chosen",
+      "size": 6,
+      "item_ids": [
+        "playstore:11c7cf1fc4e16d41",
+        "playstore:448b724352c41802",
+        "playstore:b2161c83eea77c7f",
+        "playstore:d870541016a06a98",
+        "playstore:ed1a406805cefd15",
+        "playstore:f2c84027d2482b18"
+      ],
+      "example_phrases": [
+        "post service expectation: I expected a perfect clean bathroom.",
+        "post service expectation: I expected a perfect clean bathroom.",
+        "post service expectation: I expected a perfect clean bathroom.",
+        "post service expectation: I expected a perfect clean bathroom.",
+        "post service expectation: I expected everything to be cleaned thoroughly and spotless.",
+        "post service expectation: I am happy with the water purifier and the demo and installation"
+      ],
+      "quotes": [
+        "super servicebl very cooperative",
+        "very professional, hardworking, and thorough. The bathroom was cleaned perfectly. Highly recommended! ⭐⭐⭐⭐⭐",
+        "She did an excellent job cleaning our bathroom and floors. Everything was cleaned very thoroughly, and there wasn’t a single stain or spot left behind. Really happy with her work and attention to detail. Highly recommended!",
+        "Very convenient and easy-to-use app. The service was quick, professional, and reliable. The booking process was smooth, and the staff were helpful. Highly recommended!",
+        "very nice service even the nice and kind behaviour prefer Aishwarya for service thank you aishwarya 💕",
+        "Good and Nice Product"
+      ],
+      "sources": [
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 0,
+      "name": "Home Services for Basic Needs",
+      "description": "People seek home services for essential daily tasks and repairs.",
+      "step": "Need arises",
+      "size": 5,
+      "item_ids": [
+        "appstore:556fefed2994f3d9",
+        "appstore:8a1a5e467a44d505",
+        "appstore:9d72b4d5a1ca3111",
+        "appstore:b7765be22af63bf5",
+        "appstore:df1a58e12468133f"
+      ],
+      "example_phrases": [
+        "unmet need: none",
+        "unmet need: none",
+        "unmet need: none",
+        "unmet need: none",
+        "unmet need: need_not_recurring"
+      ],
+      "quotes": [
+        "Great Service",
+        "Service",
+        "Incredible Experience with Body Spa – Ask for NengneiPhal!",
+        "Very Bad Product Don’t Buy every 8 days water is not came and am using since 1 year and it’s genuine review service also very bad they always not came on time they said only sorry. But they don’t try to solve problem on time we have to buy water from out side 8 days I think I thought it is a good Product but it is actually not.",
+        "Love The App"
+      ],
+      "sources": [
+        "appstore"
+      ]
+    },
+    {
+      "theme_id": 7,
+      "name": "Warranty Assurance",
+      "description": "Customers seek assurance and extended warranty for home service products like peel-off patches.",
+      "step": "UC chosen",
+      "size": 4,
+      "item_ids": [
+        "playstore:547564b613ccf115",
+        "playstore:67bf7c0100ddd493",
+        "playstore:cfed740bd59a8b3b",
+        "playstore:e1c69f97af1cdf0c"
+      ],
+      "example_phrases": [
+        "post service expectation: warranty",
+        "post service expectation: warranty",
+        "post service expectation: warranty",
+        "post service expectation: Full 1 Year warranty for peel-off patches"
+      ],
+      "quotes": [
+        "Booking was for Full Home Painting - Initial bill showed 21,716 with extra putty 7,499 and base 8,000 charges.",
+        "Good that I availed this service",
+        "please maintain quality .",
+        "It was pleasure as always.."
+      ],
+      "sources": [
+        "playstore"
+      ]
+    },
+    {
+      "theme_id": 3,
+      "name": "Repeat Service Users",
+      "description": "Users who expect to use the same service provider again for future needs.",
+      "step": "UC chosen",
+      "size": 3,
+      "item_ids": [
+        "appstore:5d02866435e51d52",
+        "appstore:d8599b878753566a",
+        "appstore:ee8059f4efa801af"
+      ],
+      "example_phrases": [
+        "post service expectation: I will book UC again for any future needs.",
+        "post service expectation: I will book UC again for any future needs.",
+        "post service expectation: UC will respond to my queries"
+      ],
+      "quotes": [
+        "Excellent performance!!",
+        "Outstanding Services UC is doing great job and giving jobs to people who are very well trained and honest for job",
+        "NP Best app , user friendly & fair price details"
+      ],
+      "sources": [
+        "appstore"
+      ]
+    },
+    {
+      "theme_id": 8,
+      "name": "Home Service Booking Urgency",
+      "description": "People express immediate need to book home services after a positive experience with a service provider.",
+      "step": "UC chosen",
+      "size": 2,
+      "item_ids": [
+        "appstore:4a180932ea1b1ca4",
+        "appstore:526c45078cb1acc2"
+      ],
+      "example_phrases": [
+        "post service expectation: thank you soo much amisha didi must book amisha joshi",
+        "post service expectation: thank you soo much amisha didi must book amisha joshi"
+      ],
+      "quotes": [
+        "Best waxing and best service is given by amisha joshi",
+        "House work Good work good behavior."
+      ],
+      "sources": [
+        "appstore"
+      ]
+    },
+    {
+      "theme_id": 9,
+      "name": "Refund Urgency",
+      "description": "Customers urgently need a full refund after a service, indicating dissatisfaction with the service provided.",
+      "step": "Need arises",
+      "size": 2,
+      "item_ids": [
+        "appstore:77971f1c855ef2db",
+        "appstore:e866a6bd6b9943e4"
+      ],
+      "example_phrases": [
+        "post service expectation: full amount refunded",
+        "post service expectation: full amount refunded"
+      ],
+      "quotes": [
+        "Highly professional service I am truly happy with urban company’s salon service.",
+        "Third class service I am fade up with this app and their services."
+      ],
+      "sources": [
+        "appstore"
+      ]
+    },
+    {
+      "theme_id": 11,
+      "name": "Service Expectations",
+      "description": "Customers seek accountability and quality service after damage occurs.",
+      "step": "UC considered",
+      "size": 2,
+      "item_ids": [
+        "appstore:24c168f42e4c7325",
+        "appstore:d2b0e29d0a3962ab"
+      ],
+      "example_phrases": [
+        "post service expectation: I expected proper service and responsibility for the damage, not excuses.",
+        "post service expectation: I expected proper service and responsibility for the damage, not excuses."
+      ],
+      "quotes": [
+        "Getting everyday improving Great services at one place that is called ALL IN ONE",
+        "Jack wagh Nice and useful app 👍🏻"
+      ],
+      "sources": [
+        "appstore"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+ "appstore:f77849a02480115e": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc"
+  ]
+ },
+ "appstore:4ea8483e6cc1b131": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "need_trigger",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "small_job_mismatch"
+  ]
+ },
+ "appstore:c69ee87ed0b1ef0a": {
+  "relevant": true,
+  "category": "appliance_repair",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc"
+  ]
+ },
+ "appstore:07796ae5df587119": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "pro_no_show_or_delay"
+  ]
+ },
+ "appstore:0f81bdc74c5b7f1d": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "appstore:aa8595b89ecebbb9": {
+  "relevant": false,
+  "category": "electrical",
+  "journey_stage": "choosing_provider",
+  "repeat_signal": "none",
+  "provider_used": "diy",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception",
+   "didnt_think_of_uc"
+  ]
+ },
+ "appstore:88ad9b69819722d7": {
+  "relevant": true,
+  "category": "appliance_repair",
+  "journey_stage": "post_service",
+  "repeat_signal": "did_not_return",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "appstore:54510bcfdceac8ee": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "need_trigger",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "appstore:59e2fcf983812384": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "need_trigger",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc"
+  ]
+ },
+ "appstore:702a6db53b0943b3": {
+  "relevant": false,
+  "category": "cleaning",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc",
+   "price_perception"
+  ]
+ },
+ "playstore:ecdd9a939bfd3e09": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc",
+   "price_perception"
+  ]
+ },
+ "playstore:fa2b5dae0db76887": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "playstore:1b19b0c9fc1eb7af": {
+  "relevant": false,
+  "category": "appliance_repair",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:bca86b6032e12c31": {
+  "relevant": true,
+  "category": "electrical",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:3a2a12a99737efda": {
+  "relevant": true,
+  "category": "painting",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:e1b3f4c9b662f556": {
+  "relevant": false,
+  "category": "water_purifier",
+  "journey_stage": "post_service",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc",
+   "price_perception"
+  ]
+ },
+ "playstore:8857f05f8a821ef6": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:79aee2bc714da5ec": {
+  "relevant": true,
+  "category": "electrical",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "didnt_think_of_uc",
+   "price_perception"
+  ]
+ },
+ "playstore:7dcea6a777e153db": {
+  "relevant": true,
+  "category": "electrical",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "service",
+  "knew_who_to_call": "no",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:4fe424b299e33430": {
+  "relevant": true,
+  "category": "salon_spa",
+  "journey_stage": "post_service",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "yes",
+  "reason_codes": [
+   "good_experience"
+  ]
+ }
+}

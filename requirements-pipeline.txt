@@ -1,0 +1,6 @@
+# Everything needed to run the pipeline on your laptop (the deployed dashboard does not need these).
+-r requirements.txt
+google-genai>=1.0
+google-play-scraper>=1.2
+pypdf>=4.0
+sentence-transformers>=3.0

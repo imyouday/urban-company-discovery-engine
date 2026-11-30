@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+data/raw/
+data/docs/
+data/manual/
+.git/
+.gitignore
+tests/
+data/processed/tagged_7b_partial.jsonl
+data/processed/tagged_groq_partial.jsonl
+data/processed/tagged_trial_v1.jsonl

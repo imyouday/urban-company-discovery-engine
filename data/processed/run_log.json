@@ -1,0 +1,66 @@
+{
+  "collect": {
+    "playstore": 2000,
+    "appstore": 500,
+    "reddit": 0,
+    "youtube": 0,
+    "manual": 0,
+    "company_docs": 0
+  },
+  "prepare": {
+    "raw_total": 2500,
+    "after_dedup": 2064,
+    "after_relevance_filter": 2064
+  },
+  "tagging": {
+    "tagged_total": 2064,
+    "failed_this_run": 0,
+    "relevant": 945,
+    "quotes_verified_pct": 100.0,
+    "model": "qwen2.5:3b"
+  },
+  "themes": {
+    "phrases": 87,
+    "k": 12,
+    "silhouette": 0.547
+  },
+  "golden_set": {
+    "labelled": 20,
+    "label_source": "AI review labels (not hand labels)",
+    "overall_agreement_%": 54.0,
+    "per_field": {
+      "relevant": {
+        "agreement_%": 75.0,
+        "kappa": 0.47
+      },
+      "category": {
+        "agreement_%": 50.0,
+        "kappa": 0.36
+      },
+      "journey_stage": {
+        "agreement_%": 40.0,
+        "kappa": 0.26
+      },
+      "repeat_signal": {
+        "agreement_%": 95.0,
+        "kappa": 0.0
+      },
+      "provider_used": {
+        "agreement_%": 55.0,
+        "kappa": 0.22
+      },
+      "problem_framing": {
+        "agreement_%": 65.0,
+        "kappa": 0.32
+      },
+      "knew_who_to_call": {
+        "agreement_%": 0.0,
+        "kappa": -0.01
+      },
+      "reason_codes": {
+        "agreement_%": 52.1,
+        "kappa": null
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+# Discovery engine configuration. Edit this file, not the code.
+
+llm:
+  provider: ollama                   # local qwen2.5:3b; no API quota and fully reproducible
+  ollama_model: qwen2.5:3b           # 7B cannot load on this machine (~2 GB free RAM)
+  ollama_url: http://localhost:11434
+  live_provider: ollama              # dashboard "Try it" uses the local model; no API key needed
+  model: qwen/qwen3.8-27b            # Groq model; confirmed present in /v1/models
+  gemini_model: gemini-2.5-flash     # used only if a provider is gemini
+  embedding_provider: local          # local = free sentence-transformers on your laptop; or gemini
+  embedding_model: all-MiniLM-L6-v2
+  num_ctx: 4096                      # fits the prompt without 7B's memory failure
+  batch_size: 4                      # 3b head-to-head: 9.8s/item, all batches returned
+  seconds_between_calls: 0           # local model: no rate limit to respect
+  max_items_to_tag: 3000             # Stage 5 reviewed; tag the full prepared set
+
+sources:
+  playstore:
+    enabled: true
+    app_id: com.urbanclap.urbanclap  # verify against the Play Store URL of the Urban Company app
+    country: in
+    lang: en
+    per_star: 400                    # pulls reviews per star rating (1 to 5) so every rating is represented
+
+  appstore:
+    enabled: true
+    app_id: "1032480595"             # https://apps.apple.com/in/app/urban-company-home-services/id1032480595
+    country: in
+    pages: 10                        # Apple's public RSS feed gives up to 10 pages of 50
+
+  reddit:
+    enabled: true
+    user_agent: "uc-discovery-research/0.1 (student research project)"
+    subreddits: [bangalore, mumbai, delhi, pune, hyderabad, chennai, gurgaon, noida, kolkata, india, AskIndia]
+    queries:
+      - urban company
+      - urbanclap
+      - plumber recommendation
+      - electrician recommendation
+      - handyman
+      - AC service
+      - deep cleaning
+      - pest control
+      - carpenter
+      - appliance repair
+      - who to call
+    posts_per_query: 50
+    comments_for_top_posts: 8        # fetch comment threads for the top posts per query
+    seconds_between_requests: 2
+
+  youtube:
+    enabled: true                    # needs YOUTUBE_API_KEY; skipped if missing
+    queries:
+      - urban company review
+      - urban company deep cleaning
+      - urban company AC service experience
+      - home cleaning service india review
+    videos_per_query: 5
+    comments_per_video: 100
+
+  manual:
+    enabled: true                    # CSVs you paste into data/manual/ (Trustpilot, complaint forums, X, etc.)
+
+  company_docs:
+    enabled: true                    # PDFs of shareholder letters and earnings-call transcripts in data/docs/
+
+# Relevance pre-filter: an item must mention at least one of these to be sent to the LLM
+# (Play Store, App Store and manual items about Urban Company skip the filter).
+relevance_keywords:
+  [urban company, urbanclap, urban clap, plumber, electrician, carpenter, handyman, ac service, ac repair,
+   deep clean, cleaning, pest, termite, cockroach, appliance, washing machine, fridge, geyser, ro service,
+   water purifier, leak, leakage, seepage, switch, wiring, salon at home, spa at home, painter, repair,
+   service provider, society maintenance, watchman, plumbing]
+
+# Bias correction for Play Store: the app's public overall rating histogram (percent of all ratings per star).
+# Copy these from the Play Store listing before running the analysis. Leave as null to skip reweighting.
+playstore_rating_distribution:
+  5: 86.25
+  4: 9.36
+  3: 1.12
+  2: 0.41
+  1: 2.86
+
+# Opportunity areas: how tagged fields map to the business metric's steps.
+# influence: 1 = product can move it from the customer side, 0.5 = partly, 0 = outside the solution space.
+opportunity_areas:
+  - id: not_recalled
+    name: UC not recalled for the next job
+    step: UC considered
+    influence: 1.0
+    rule: "reason:didnt_think_of_uc OR (stage:next_need AND provider_not_uc)"
+  - id: diagnosis_gap
+    name: Unsure what the problem is or who fixes it
+    step: UC considered
+    influence: 1.0
+    rule: "framing:symptom AND knew:no"
+  - id: informal_default
+    name: Informal network is the default (handyman, society, WhatsApp, family)
+    step: UC chosen
+    influence: 0.5
+    rule: "provider_informal"
+  - id: small_job_mismatch
+    name: UC feels wrong for small or urgent jobs
+    step: UC chosen
+    influence: 0.5
+    rule: "reason:small_job_mismatch"
+  - id: no_trigger
+    name: No reason to come back (need does not recur, nothing prompts it)
+    step: Need arises
+    influence: 0.5
+    rule: "reason:need_not_recurring"
+  - id: post_service_void
+    name: Nothing happens after the job; expectations unmet
+    step: UC considered
+    influence: 1.0
+    rule: "stage:post_service AND expectation_present"
+  - id: landlord_absorbs
+    name: Landlord or society handles repairs
+    step: Need arises
+    influence: 0.0
+    rule: "reason:landlord_handles OR provider:landlord"
+  - id: price
+    name: Price perception
+    step: UC chosen
+    influence: 0.0
+    excluded_reason: pricing is outside the solution space
+    rule: "reason:price_perception"
+  - id: service_quality
+    name: Service quality, delays or no-shows
+    step: Booking fulfilled
+    influence: 0.0
+    excluded_reason: professional operations are outside the solution space
+    rule: "reason:quality_issue OR reason:pro_no_show_or_delay OR reason:slot_unavailable"

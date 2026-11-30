@@ -1,0 +1,73 @@
+# Deploy the dashboard
+
+Only the dashboard is deployed. The pipeline (collect → prepare → tag → themes) stays on the laptop, because
+tagging needs Ollama and the raw collection takes half an hour. The app reads the finished files in
+`data/processed/` and `data/golden/`, which are committed with the repo.
+
+**No API key or secret is needed.** The "Try it" tab detects whether a local Ollama server is reachable and
+explains itself when it is not, instead of failing.
+
+## What must be in the deploy
+
+| Path | Why |
+| --- | --- |
+| `app.py`, `src/`, `config.yaml` | the app and its taxonomy/rules |
+| `data/processed/tagged.jsonl` | 2,064 tagged items, the whole dataset |
+| `data/processed/themes.json`, `run_log.json` | themes tab and the volume metrics |
+| `data/golden/*.csv`, `golden_ai_tags.json` | quality tab |
+| `requirements.txt`, `runtime.txt` | runtime only; the pipeline deps are not needed |
+| `.streamlit/config.toml` | theme, headless server, analytics off |
+
+Keep out: `.venv/`, `data/raw/`, `.streamlit/secrets.toml`, `__pycache__/`. The `.gitignore` and
+`.dockerignore` in this folder already exclude them.
+
+## Pre-flight (run from `engine/`)
+
+```powershell
+.venv\Scripts\python -m pytest -q                 # unit tests
+.venv\Scripts\python run_pipeline.py evidence     # refresh docs/evidence_log.md
+$env:PYTHONIOENCODING='utf-8'
+.venv\Scripts\python -m streamlit run app.py      # click through all six tabs once
+```
+
+## Route A: Streamlit Community Cloud (free, public URL, easiest)
+
+1. Make `engine/` the root of a public GitHub repo (it can be the whole project folder, then set the app's
+   main file to `engine/app.py`; simplest is to push only `engine/`).
+2. share.streamlit.io → **Create app** → pick the repo, branch `main`, main file `app.py`.
+3. Advanced settings → Python **3.11** to match `runtime.txt`.
+4. Deploy. First build takes a few minutes.
+5. Do **not** add secrets: none are used.
+
+## Route B: Docker (Render, Hugging Face Spaces, any VM)
+
+```powershell
+docker build -t uc-discovery-engine .
+docker run -p 8501:8501 uc-discovery-engine
+# health check
+curl http://localhost:8501/_stcore/health
+```
+
+The image already exposes 8501, sets a `HEALTHCHECK`, and runs headless. For Render/HF Spaces, point them at
+this `Dockerfile`; nothing else needs configuring.
+
+## Route C: local demo (no host at all)
+
+```powershell
+.venv\Scripts\python -m streamlit run app.py      # http://localhost:8501
+```
+
+Good enough for a recorded walkthrough or a live screen-share; no build step, no account.
+
+## Post-deploy checks
+
+1. `GET /_stcore/health` returns `ok`.
+2. Overview tab shows 2,500 collected, 2,064 tagged, 945 relevant, 100% quotes verified.
+3. Quality tab shows the 20-item agreement table and the corrections list.
+4. Themes tab shows 12 clusters.
+5. Try it tab: on a host without Ollama it shows the explanation, not an error. Locally it tags text.
+
+## Refreshing the data later
+
+Re-run `prepare`/`tag`/`themes`/`evidence` on the laptop, commit the changed files in `data/processed/` and
+`data/golden/`, push. The host rebuilds on push (Streamlit Cloud) or on the next image build.
