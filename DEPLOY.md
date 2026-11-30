@@ -32,12 +32,19 @@ $env:PYTHONIOENCODING='utf-8'
 
 ## Route A: Streamlit Community Cloud (free, public URL, easiest)
 
-1. Make `engine/` the root of a public GitHub repo (it can be the whole project folder, then set the app's
-   main file to `engine/app.py`; simplest is to push only `engine/`).
-2. share.streamlit.io → **Create app** → pick the repo, branch `main`, main file `app.py`.
+Live repo: **https://github.com/imyouday/urban-company-discovery-engine** (public, branch `main`, app at `app.py`).
+
+1. share.streamlit.io → sign in with GitHub → **Create app** → *Deploy a public app from GitHub*.
+2. Repository `imyouday/urban-company-discovery-engine`, branch `main`, main file path `app.py`.
 3. Advanced settings → Python **3.11** to match `runtime.txt`.
-4. Deploy. First build takes a few minutes.
+4. Deploy. First build takes a few minutes; later pushes redeploy automatically.
 5. Do **not** add secrets: none are used.
+
+Pushing an update:
+
+```powershell
+git add -A; git commit -m "what changed"; git push
+```
 
 ## Route B: Docker (Render, Hugging Face Spaces, any VM)
 
