@@ -7,7 +7,7 @@ import streamlit as st
 from src.analysis import (add_weights, bias_panel, load_tagged, returners_vs_leavers, score_opportunities,
                           segment_table, tag_opportunities)
 from src.common import get_secret, read_runlog
-from src.evaluate import CORRECTIONS, score_golden
+from src.evaluate import CORRECTIONS, score_golden, score_holdout
 from src.themes import load_company_claims, load_themes
 
 st.set_page_config(page_title="UC Discovery Engine", layout="wide")
@@ -124,16 +124,16 @@ with tabs[2]:
         return st.expander(title)
 
     with q("What do customers expect once a booking is complete?"):
-        post = rel[rel["journey_stage"].eq("post_service")]
+        post = rel[rel["journey_stage"].eq("after")]
         st.write(post["post_service_expectation"].dropna().value_counts().head(15))
         quotes(post)
     with q("How do they decide a home service is needed, and when?"):
-        trig = rel[rel["journey_stage"].eq("need_trigger")]
+        trig = rel[rel["journey_stage"].eq("need")]
         st.write("Symptom vs service framing:", trig["problem_framing"].value_counts())
         st.write("Did they know who to call?", trig["knew_who_to_call"].value_counts())
         quotes(trig)
     with q("Who or what do they turn to for the same or a different service?"):
-        nxt = rel[rel["journey_stage"].isin(["next_need", "choosing_provider"])]
+        nxt = rel[rel["journey_stage"].eq("need") | rel["later_need"]]
         st.bar_chart(nxt["provider_used"].value_counts())
         quotes(nxt)
     with q("Why they did or did not book again, in their own words"):
@@ -188,6 +188,15 @@ with tabs[4]:
         st.dataframe(pd.DataFrame(g["per_field"]).T, width="stretch")
         st.subheader("Where the tags disagreed with the reviewer")
         st.dataframe(pd.DataFrame(g["disagreements"]), width="stretch", hide_index=True)
+    h = score_holdout()
+    if h:
+        st.subheader("Fresh sample, drawn after the fixes")
+        st.metric("Agreement on the fresh 20", f"{h['overall_agreement_%']}%",
+                  help=f"{h['labelled']} items, label source: {h['label_source']}")
+        st.caption("These items are disjoint from the set above and were drawn after the deterministic rules were "
+                   "written, so this is the number to quote for the current pipeline. The table above is the frozen "
+                   "pre-fix baseline, kept so the change is visible.")
+        st.dataframe(pd.DataFrame(h["per_field"]).T, width="stretch")
     if CORRECTIONS.exists():
         st.subheader("Where I rejected or corrected AI output")
         st.dataframe(pd.read_csv(CORRECTIONS), width="stretch", hide_index=True)

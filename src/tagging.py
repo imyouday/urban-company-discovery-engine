@@ -15,8 +15,7 @@ from .llm import generate_json
 TAXONOMY = {
     "category": ["ac", "cleaning", "pest_control", "plumbing", "electrical", "carpentry", "appliance_repair",
                  "water_purifier", "painting", "salon_spa", "other", "none"],
-    "journey_stage": ["need_trigger", "choosing_provider", "booking", "service_day", "post_service",
-                      "next_need", "general"],
+    "journey_stage": ["need", "booking", "visit", "after", "general"],
     "repeat_signal": ["returned_to_uc", "did_not_return", "intends_to_return", "intends_not_to_return", "none"],
     "provider_used": ["uc", "local_handyman", "society_staff", "landlord", "referral_neighbour_or_whatsapp",
                       "family_or_friend", "diy", "brand_service_centre", "other_platform", "none"],
@@ -41,9 +40,9 @@ Field definitions (pick exactly from the allowed values):
 - mentions_uc: true if Urban Company, UrbanClap or "UC" (meaning the company) is mentioned or the text is a
   review of the Urban Company app.
 - category: the service the text is mainly about.
-- journey_stage: need_trigger (noticing something needs doing), choosing_provider (deciding who to use),
-  booking (in-app booking, slots, payment), service_day (the visit itself), post_service (after the job:
-  follow-up, warranty, what happens next), next_need (a later, different or repeat need), general.
+- journey_stage: need (noticing something needs doing, or deciding who to use), booking (in-app booking, slots,
+  payment), visit (the visit itself), after (what happens once the job is done: follow-up, warranty, a later or
+  repeat need), general.
 - repeat_signal: did the writer book UC again, stop using it, or say they will or will not? "none" if not stated.
 - provider_used: who actually did or will do the job, as stated.
 - problem_framing: symptom = describes what is wrong ("tap dripping", "AC not cooling", "switch sparking");
@@ -122,7 +121,7 @@ def _clean(tag: dict, item: dict) -> dict:
     out["mentions_uc"] = bool(tag.get("mentions_uc")) or item.get("uc_specific", False)
     quote = (tag.get("evidence_quote") or "").strip().strip('"')
     full = (item.get("title", "") + " " + item.get("text", "")).lower()
-    if any(x in full for x in ("insta help", "instahelp", "instant help")):
+    if any(x in full for x in ("instahelp", "insta help")):
         out["relevant"] = False
     out["quote_verified"] = bool(quote) and quote.lower() in full
     quote_source = "model"

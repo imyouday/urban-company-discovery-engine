@@ -84,6 +84,30 @@ def themes():
         extract_company_claims(docs)
 
 
+def postrules():
+    """Apply the deterministic corrections to the tagged file (idempotent, no model involved)."""
+    from src.common import TAGGED
+    from src.postrules import apply_all, summarise
+
+    rows = read_jsonl(TAGGED)
+    backup = TAGGED.with_name("tagged_pre_rules.jsonl")
+    if not backup.exists():
+        write_jsonl(backup, rows)
+    fixed = apply_all(rows)
+    write_jsonl(TAGGED, fixed)
+    update_runlog("postrules", summarise(rows, fixed))
+    print(summarise(rows, fixed))
+
+
+def holdout():
+    from src.evaluate import HOLDOUT, build_holdout, score_holdout
+    n = build_holdout()
+    print(f"{n} items written to {HOLDOUT}. Label them from the text alone, then run `evidence`.")
+    got = score_holdout()
+    if got:
+        print(f"holdout scored: {got['label_source']} {got['overall_agreement_%']}%")
+
+
 def golden():
     from src.evaluate import BLIND, build_golden_set
     n = build_golden_set()
@@ -101,5 +125,5 @@ if __name__ == "__main__":
     if cmd == "all":
         collect(); prepare(); tag(); themes()
     else:
-        {"collect": collect, "prepare": prepare, "tag": tag, "themes": themes,
-         "golden": golden, "evidence": evidence}[cmd]()
+        {"collect": collect, "prepare": prepare, "tag": tag, "themes": themes, "postrules": postrules,
+         "golden": golden, "holdout": holdout, "evidence": evidence}[cmd]()

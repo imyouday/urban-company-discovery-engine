@@ -12,6 +12,9 @@ FIELDS = ["relevant", "category", "journey_stage", "repeat_signal", "provider_us
           "knew_who_to_call", "reason_codes"]
 BLIND = GOLDEN / "golden_set_to_label.csv"   # the labelling file; one row per item, `labelled_by` says who filled it
 KEY = GOLDEN / "golden_ai_tags.json"         # the AI's tags, kept apart from the labelling file
+HOLDOUT = GOLDEN / "holdout_to_label.csv"     # a second sample, drawn after the rules were written
+HOLDOUT_KEY = GOLDEN / "holdout_ai_tags.json"
+HISTORY = GOLDEN / "holdout_history.json"      # ids already used for a holdout draw, so redraws stay disjoint
 CORRECTIONS = GOLDEN / "corrections.csv"     # where you rejected or corrected AI output, and why
 
 HUMAN = "hand labels"
@@ -26,27 +29,59 @@ def label_source(df: pd.DataFrame) -> str:
     return AI if any(v.startswith("ai") for v in values) else HUMAN
 
 
-def build_golden_set(n: int = 20, seed: int = 7) -> int:
-    rows = read_jsonl(TAGGED)
+def _write_sample(labelling, key, n: int, seed: int, exclude: set[str]) -> int:
+    """Draw n rows across sources, excluding ids already used, and hold the tags apart so labelling stays blind."""
+    rows = [r for r in read_jsonl(TAGGED) if r["id"] not in exclude]
     df = pd.DataFrame(rows)
-    # stratify: spread across sources, and include some items the AI marked irrelevant
     per_source = max(1, n // max(1, df["source"].nunique()))
     picks = pd.concat([g.sample(min(len(g), per_source), random_state=seed) for _, g in df.groupby("source")])
     if len(picks) < n:
-        picks = pd.concat([picks, df.drop(picks.index).sample(min(n - len(picks), len(df) - len(picks)),
-                                                              random_state=seed)])
+        rest = df.drop(picks.index)
+        picks = pd.concat([picks, rest.sample(min(n - len(picks), len(rest)), random_state=seed)])
     picks = picks.head(n)
-    with open(BLIND, "w", newline="", encoding="utf-8") as f:
+    with open(labelling, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["id", "source", "text"] + [f"human_{c}" for c in FIELDS] + ["notes"])
+        w.writerow(["id", "source", "text"] + [f"human_{c}" for c in FIELDS] + ["notes", "labelled_by"])
         for _, r in picks.iterrows():
             w.writerow([r["id"], r["source"], (r.get("title", "") + " " + r["text"]).strip()[:1200]]
-                       + [""] * len(FIELDS) + [""])
-    KEY.write_text(json.dumps({r["id"]: {c: r[c] for c in FIELDS} for _, r in picks.iterrows()}, indent=1),
+                       + [""] * len(FIELDS) + ["", ""])
+    key.write_text(json.dumps({r["id"]: {c: r[c] for c in FIELDS} for _, r in picks.iterrows()}, indent=1),
                    encoding="utf-8")
+    return len(picks)
+
+
+def build_golden_set(n: int = 20, seed: int = 7) -> int:
     if not CORRECTIONS.exists():
         CORRECTIONS.write_text("date,item_or_theme,ai_output,your_correction,why\n", encoding="utf-8")
-    return len(picks)
+    return _write_sample(BLIND, KEY, n, seed, exclude=set())
+
+
+def build_holdout(n: int = 20, seed: int = 2026) -> int:
+    """A second sample drawn from items no earlier sample used, after the rules were written."""
+    used = set()
+    for path in (BLIND, HOLDOUT):
+        if path.exists():
+            used |= set(pd.read_csv(path, dtype=str, keep_default_na=False)["id"])
+    if HISTORY.exists():
+        used |= set(json.loads(HISTORY.read_text(encoding="utf-8")))
+    n_written = _write_sample(HOLDOUT, HOLDOUT_KEY, n, seed, exclude=used)
+    drawn = list(pd.read_csv(HOLDOUT, dtype=str, keep_default_na=False)["id"])
+    HISTORY.write_text(json.dumps(sorted(used | set(drawn)), indent=1), encoding="utf-8")
+    return n_written
+
+
+def refresh_holdout_key() -> int:
+    """Re-point the holdout's held-aside tags at what the engine currently produces. The baseline key is
+    deliberately frozen, so improvement stays measurable against it."""
+    if not HOLDOUT.exists() or not HOLDOUT_KEY.exists():
+        return 0
+    rows = {r["id"]: r for r in read_jsonl(TAGGED)}
+    ids = list(pd.read_csv(HOLDOUT, dtype=str, keep_default_na=False)["id"])
+    if not all(i in rows for i in ids):
+        return 0
+    HOLDOUT_KEY.write_text(json.dumps({i: {c: rows[i].get(c) for c in FIELDS} for i in ids}, indent=1),
+                           encoding="utf-8")
+    return len(ids)
 
 
 def _relevant_count() -> int:
@@ -78,13 +113,13 @@ def _labelled_rows(path, prefix: str) -> pd.DataFrame:
     return df[keep]
 
 
-def score_golden() -> dict:
+def score_set(labelling, key, name: str = "golden_set") -> dict:
     from sklearn.metrics import cohen_kappa_score
 
-    if not BLIND.exists() or not KEY.exists():
+    if not labelling.exists() or not key.exists():
         return {}
-    ai = json.loads(KEY.read_text(encoding="utf-8"))
-    human = _labelled_rows(BLIND, "human_")
+    ai = json.loads(key.read_text(encoding="utf-8"))
+    human = _labelled_rows(labelling, "human_")
     fields = [c for c in FIELDS if f"human_{c}" in human.columns]
     if human.empty or not fields:
         return {}
@@ -113,8 +148,18 @@ def score_golden() -> dict:
     overall = round(sum(v["agreement_%"] for v in per_field.values()) / len(per_field), 1)
     result = {"labelled": len(human), "label_source": source, "overall_agreement_%": overall,
               "per_field": per_field, "disagreements": disagreements}
-    update_runlog("golden_set", {k: v for k, v in result.items() if k != "disagreements"})
+    update_runlog(name, {k: v for k, v in result.items() if k != "disagreements"})
     return result
+
+
+def score_golden() -> dict:
+    """The 20 items the rules were written against. Honest, but no longer independent."""
+    return score_set(BLIND, KEY)
+
+
+def score_holdout() -> dict:
+    """A second 20 drawn after the rules existed. This is the number that says whether the rules generalise."""
+    return score_set(HOLDOUT, HOLDOUT_KEY, name="holdout")
 
 
 def write_evidence_log() -> str:
@@ -130,7 +175,7 @@ def write_evidence_log() -> str:
     t = log.get("tagging", {})
     if t:
         lines += [f"| Tagged by {t.get('model')} | {t.get('tagged_total')} |",
-                  f"| Judged relevant by the model | {t.get('relevant')} |",
+                  f"| Relevant after the content rules | {_relevant_count()} |",
                   f"| Evidence quotes verified verbatim | {t.get('quotes_verified_pct')}% |"]
     lines += ["", "## 2. Golden set", ""]
     if gold:
@@ -155,6 +200,17 @@ def write_evidence_log() -> str:
         lines.append("The blind CSV is ready at `data/golden/golden_set_to_label.csv`. Label the `human_` columns, "
                      "then rerun `evidence` to score agreement. The AI's answers are held separately in "
                      "`golden_ai_tags.json` so labelling stays blind.")
+    hold = score_holdout()
+    if hold:
+        lines += ["", "## 2b. Fresh sample drawn after the fixes", "",
+                  f"{hold['labelled']} items that are not in the baseline set, labelled the same way "
+                  f"(**{hold['label_source']}**). Overall agreement: **{hold['overall_agreement_%']}%**.", "",
+                  "| Field | Agreement |", "| --- | --- |"]
+        for f, v in hold["per_field"].items():
+            lines.append(f"| {f} | {v['agreement_%']}% |")
+        lines += ["", "Section 2 is the pre-fix baseline and stays frozen: its labels use the old journey vocabulary, "
+                  "so re-scoring it against the new one would compare different codebooks. This sample is disjoint "
+                  "from it and is the estimate to quote for the current pipeline.", ""]
     lines += ["", "## 3. Where I rejected or corrected AI output", ""]
     if CORRECTIONS.exists():
         c = pd.read_csv(CORRECTIONS)
@@ -173,8 +229,20 @@ def write_evidence_log() -> str:
               "",
               "## 5. Known limitations", "",
               "- The whole corpus was tagged by a 3B local model, chosen because the hosted free tier throttled it "
-              "and the 7B model does not fit this machine's RAM. Section 2 shows what that costs field by field, "
-              "so any claim built on a weak field can be discounted.",
+              "and the 7B model does not fit this machine's RAM. Both samples in sections 2 and 2b are labelled by "
+              "the assistant, not by hand, so the numbers measure a second careful reading, not human judgement.",
+              "- Deterministic rules outside the model now decide five fields (category, relevance, provider, "
+              "who-to-call, and the collapsed journey stage), and every reason code needs a supporting phrase in "
+              "the text. That is what moved agreement from section 2 to 2b. The rules were written while looking "
+              "at those samples, so 2b is a check on generalisation, not a clean holdout, and the fields below are "
+              "the ones still weak enough to change a conclusion:",
+              "  - `journey_stage` stays poor even after collapsing seven values into five, because booking, the "
+              "visit and the aftermath are described in the same review. Never quote a stage number as a share of "
+              "customers.",
+              "  - `reason_codes` only agree about half the time on set overlap, so treat a code count as "
+              "directional and read the quotes instead.",
+              "- Relevance is now a content rule for app-store posts (a post on UC's own listing is about UC), so "
+              "the relevant count is a cleaning decision, not a measurement; one-line praise and complaints drop out.",
               "- Every post comes from UC's own app-store listings, so the corpus cannot say what people do when "
               "UC is never mentioned, and cannot separate UC from its app.",
               "- The InstaHelp filter is a keyword rule over the whole post, so a mixed post that also contains "

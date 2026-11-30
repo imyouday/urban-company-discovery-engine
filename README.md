@@ -15,9 +15,10 @@ against the business metric.
 | 1. Collect | Play Store (evenly per star), App Store RSS, 11 city and India subreddits (posts + comment threads), YouTube comments, pasted Trustpilot / complaint-forum / X posts, UC shareholder letters and earnings calls | `data/raw/*.jsonl` |
 | 2. Prepare | Dedupe, drop one-word reviews, keyword relevance filter, usernames hashed | `data/processed/items.jsonl` |
 | 3. Tag | A local LLM (Qwen 2.5 3B through Ollama: free, no limits, reproducible) codes each item against the taxonomy (`src/tagging.py`), 4 per call; values forced into the taxonomy; quotes kept only if verbatim, otherwise lifted deterministically from the source text | `data/processed/tagged.jsonl` |
+| 3b. Post-rules | Deterministic rules over the tagged rows (`src/postrules.py`, no model): relevance for app-store posts, category from the service actually named, one reason code per supporting phrase, provider attribution, `unclear` instead of a guessed who-to-call, and five journey stages instead of seven. Re-runnable, idempotent | `tagged.jsonl` + `tagged_pre_rules.jsonl` |
 | 4. Themes | Stated needs and expectations are embedded locally (free) and clustered (k picked by silhouette); the LLM only names clusters. Verbatim claims pulled from UC documents | `themes.json`, `company_claims.jsonl` |
 | 5. Score | Opportunity areas (config.yaml) = reach x link to not returning x product influence x confidence; compared by category, city, household and acquisition channel | dashboard |
-| 6. Validate | 20-item golden set, agreement and Cohen's kappa per field; the labelling file records who filled it (`labelled_by`), so AI-filled numbers can never pass as hand labels; corrections log | `docs/evidence_log.md` |
+| 6. Validate | A frozen 20-item baseline, plus a fresh 20 drawn after the rules were written; agreement and Cohen's kappa per field; the labelling file records who filled it (`labelled_by`), so AI-filled numbers can never pass as hand labels; corrections log | `docs/evidence_log.md` |
 
 **Bias handling.** Negativity: Play Store is sampled evenly per star and reweighted to the app's public rating
 histogram, and every opportunity is also scored on non-negative posts only. Silent non-returners: household need
@@ -55,8 +56,10 @@ Optional inputs:
 .venv\Scripts\python run_pipeline.py collect    # ~20-40 min, mostly Reddit politeness delays
 .venv\Scripts\python run_pipeline.py prepare
 .venv\Scripts\python run_pipeline.py tag        # resumable; free tier is rate-limited, so it takes a while
+.venv\Scripts\python run_pipeline.py postrules  # deterministic corrections; re-runnable, no model
 .venv\Scripts\python run_pipeline.py themes
-.venv\Scripts\python run_pipeline.py golden     # then label data\golden\golden_set_to_label.csv by hand
+.venv\Scripts\python run_pipeline.py golden     # frozen baseline sample, labelled once
+.venv\Scripts\python run_pipeline.py holdout    # fresh sample drawn after the rules; label it and rescore
 .venv\Scripts\python run_pipeline.py evidence   # writes docs\evidence_log.md
 .venv\Scripts\python -m streamlit run app.py
 ```

@@ -17,6 +17,8 @@ def load_tagged() -> pd.DataFrame:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
     df["reason_codes"] = df["reason_codes"].apply(lambda v: v if isinstance(v, list) else [])
+    if "later_need" not in df.columns:
+        df["later_need"] = False
     return df
 
 
@@ -41,7 +43,7 @@ def add_weights(df: pd.DataFrame) -> pd.DataFrame:
 
 def bias_panel(df: pd.DataFrame) -> dict:
     rel = df[df["relevant"]]
-    need_moments = rel[rel["journey_stage"].isin(["need_trigger", "choosing_provider", "next_need"])]
+    need_moments = rel[rel["journey_stage"].eq("need") | rel["later_need"]]
     no_uc = need_moments[~need_moments["mentions_uc"]]
     quiet_leavers = rel[rel["repeat_signal"].isin(LEFT) & rel["valence"].ne("negative")]
     return {
@@ -60,6 +62,8 @@ def _predicate(token: str, r: pd.Series) -> bool:
         return r["provider_used"] not in ("uc", "none")
     if token == "provider_informal":
         return r["provider_used"] in INFORMAL
+    if token == "later_need":
+        return bool(r.get("later_need"))
     if token == "expectation_present":
         return bool(r.get("post_service_expectation"))
     key, _, val = token.partition(":")
@@ -111,9 +115,9 @@ def score_opportunities(df: pd.DataFrame) -> pd.DataFrame:
         m = rel[rel[col]]
         reach_all = (m["weight"].sum() / rel["weight"].sum()) if len(rel) else 0
         reach_nonneg = (nonneg.loc[nonneg[col], "weight"].sum() / nonneg["weight"].sum()) if len(nonneg) else 0
-        signal = m[m["repeat_signal"].ne("none") | m["journey_stage"].eq("next_need")]
+        signal = m[m["repeat_signal"].ne("none") | m["later_need"]]
         left = signal["repeat_signal"].isin(LEFT) | (
-            signal["journey_stage"].eq("next_need") & ~signal["provider_used"].isin(["uc", "none"]))
+            signal["later_need"] & ~signal["provider_used"].isin(["uc", "none"]))
         return_link = (left.sum() + 1) / (len(signal) + 2)
         n_sources = m["source"].nunique()
         confidence = min(1.0, n_sources / 3) * (m["confidence"].mean() if len(m) else 0)

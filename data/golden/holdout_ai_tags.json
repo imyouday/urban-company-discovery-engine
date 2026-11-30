@@ -1,0 +1,222 @@
+{
+ "appstore:7eaa100d3fbfd1d6": {
+  "relevant": true,
+  "category": "water_purifier",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "appstore:86dcd1af1c955491": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "good_experience"
+  ]
+ },
+ "appstore:a4ea67d18c37bf2a": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "visit",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "appstore:23c66ba6bb6d7b74": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "appstore:aad212725567c95d": {
+  "relevant": true,
+  "category": "carpentry",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "appstore:7969c78320ac6cdc": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "need",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "appstore:b167260679e071a1": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "appstore:1c0bd98de17253f6": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "appstore:3315157fe895258d": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "visit",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "good_experience"
+  ]
+ },
+ "appstore:0de8baad45ca9bbc": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "visit",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "playstore:fca849406927091d": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "need",
+  "repeat_signal": "none",
+  "provider_used": "local_handyman",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "playstore:fe84c27797a9703a": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:68e611147adc2697": {
+  "relevant": true,
+  "category": "electrical",
+  "journey_stage": "general",
+  "repeat_signal": "did_not_return",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "playstore:77ff431eb34f3328": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "pro_no_show_or_delay"
+  ]
+ },
+ "playstore:f37802e1b0c584c5": {
+  "relevant": false,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "playstore:546ee3a0c8a01be1": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "need",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "playstore:37bdf8b7a103c02d": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "app_or_support_issue"
+  ]
+ },
+ "playstore:1f11a3b1a8e5cc91": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:e939f0844781a21c": {
+  "relevant": true,
+  "category": "none",
+  "journey_stage": "booking",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:8d92a03a0b43585a": {
+  "relevant": true,
+  "category": "cleaning",
+  "journey_stage": "need",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ }
+}

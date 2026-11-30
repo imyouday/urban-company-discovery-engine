@@ -20,9 +20,9 @@
     "model": "qwen2.5:3b"
   },
   "themes": {
-    "phrases": 87,
+    "phrases": 100,
     "k": 12,
-    "silhouette": 0.547
+    "silhouette": 0.576
   },
   "golden_set": {
     "labelled": 20,
@@ -59,6 +59,113 @@
       },
       "reason_codes": {
         "agreement_%": 52.1,
+        "kappa": null
+      }
+    }
+  },
+  "postrules": {
+    "rows": 2064,
+    "journey_stage_before": {
+      "general": 1020,
+      "booking": 414,
+      "need": 258,
+      "visit": 217,
+      "after": 155
+    },
+    "journey_stage_after": {
+      "general": 1020,
+      "booking": 414,
+      "need": 258,
+      "visit": 217,
+      "after": 155
+    },
+    "category_before": {
+      "none": 1544,
+      "cleaning": 213,
+      "salon_spa": 57,
+      "water_purifier": 53,
+      "carpentry": 50,
+      "appliance_repair": 39,
+      "ac": 38,
+      "electrical": 29,
+      "plumbing": 25,
+      "pest_control": 9,
+      "painting": 7
+    },
+    "category_after": {
+      "none": 1544,
+      "cleaning": 213,
+      "salon_spa": 57,
+      "water_purifier": 53,
+      "carpentry": 50,
+      "appliance_repair": 39,
+      "ac": 38,
+      "electrical": 29,
+      "plumbing": 25,
+      "pest_control": 9,
+      "painting": 7
+    },
+    "provider_before": {
+      "uc": 1590,
+      "local_handyman": 282,
+      "none": 90,
+      "diy": 82,
+      "referral_neighbour_or_whatsapp": 8,
+      "family_or_friend": 6,
+      "society_staff": 2,
+      "brand_service_centre": 2,
+      "other_platform": 2
+    },
+    "provider_after": {
+      "uc": 1679,
+      "local_handyman": 283,
+      "diy": 82,
+      "referral_neighbour_or_whatsapp": 8,
+      "family_or_friend": 6,
+      "society_staff": 2,
+      "brand_service_centre": 2,
+      "other_platform": 2
+    },
+    "relevant_before": 1801,
+    "relevant_after": 1801,
+    "reason_codes_before": 921,
+    "reason_codes_after": 921
+  },
+  "holdout": {
+    "labelled": 20,
+    "label_source": "AI labels (not hand labels)",
+    "overall_agreement_%": 72.4,
+    "per_field": {
+      "relevant": {
+        "agreement_%": 95.0,
+        "kappa": 0.77
+      },
+      "category": {
+        "agreement_%": 85.0,
+        "kappa": 0.73
+      },
+      "journey_stage": {
+        "agreement_%": 25.0,
+        "kappa": 0.06
+      },
+      "repeat_signal": {
+        "agreement_%": 85.0,
+        "kappa": -0.03
+      },
+      "provider_used": {
+        "agreement_%": 80.0,
+        "kappa": 0.17
+      },
+      "problem_framing": {
+        "agreement_%": 60.0,
+        "kappa": 0.26
+      },
+      "knew_who_to_call": {
+        "agreement_%": 100.0,
+        "kappa": NaN
+      },
+      "reason_codes": {
+        "agreement_%": 49.2,
         "kappa": null
       }
     }

@@ -13,7 +13,7 @@
 | after dedup | 2064 |
 | after relevance filter | 2064 |
 | Tagged by qwen2.5:3b | 2064 |
-| Judged relevant by the model | 945 |
+| Relevant after the content rules | 1801 |
 | Evidence quotes verified verbatim | 100.0% |
 
 ## 2. Golden set
@@ -51,6 +51,24 @@ Where it failed:
 - category: the reviewer said `none`, the tagger said `electrical`. "the service workers are well trained and reliable. but their support is incredibly bad - so I hope that everything goes well 100% of the time. because if it doe..." AI invented category electrical and both reason codes (price, recall).
 - category: the reviewer said `none`, the tagger said `electrical`. "they have increased the price of every service..." AI invented category electrical.
 
+## 2b. Fresh sample drawn after the fixes
+
+20 items that are not in the baseline set, labelled the same way (**AI labels (not hand labels)**). Overall agreement: **72.4%**.
+
+| Field | Agreement |
+| --- | --- |
+| relevant | 95.0% |
+| category | 85.0% |
+| journey_stage | 25.0% |
+| repeat_signal | 85.0% |
+| provider_used | 80.0% |
+| problem_framing | 60.0% |
+| knew_who_to_call | 100.0% |
+| reason_codes | 49.2% |
+
+Section 2 is the pre-fix baseline and stays frozen: its labels use the old journey vocabulary, so re-scoring it against the new one would compare different codebooks. This sample is disjoint from it and is the estimate to quote for the current pipeline.
+
+
 ## 3. Where I rejected or corrected AI output
 
 - **appstore:88ad9b69819722d7 · category** (2026-12-01): the tagger said `appliance_repair`. Corrected to `salon_spa`. Why: The review is about a beautician's cancellation charge; no appliance was involved.
@@ -64,8 +82,12 @@ Where it failed:
 
 ## 5. Known limitations
 
-- The whole corpus was tagged by a 3B local model, chosen because the hosted free tier throttled it and the 7B model does not fit this machine's RAM. Section 2 shows what that costs field by field, so any claim built on a weak field can be discounted.
+- The whole corpus was tagged by a 3B local model, chosen because the hosted free tier throttled it and the 7B model does not fit this machine's RAM. Both samples in sections 2 and 2b are labelled by the assistant, not by hand, so the numbers measure a second careful reading, not human judgement.
+- Deterministic rules outside the model now decide five fields (category, relevance, provider, who-to-call, and the collapsed journey stage), and every reason code needs a supporting phrase in the text. That is what moved agreement from section 2 to 2b. The rules were written while looking at those samples, so 2b is a check on generalisation, not a clean holdout, and the fields below are the ones still weak enough to change a conclusion:
+  - `journey_stage` stays poor even after collapsing seven values into five, because booking, the visit and the aftermath are described in the same review. Never quote a stage number as a share of customers.
+  - `reason_codes` only agree about half the time on set overlap, so treat a code count as directional and read the quotes instead.
+- Relevance is now a content rule for app-store posts (a post on UC's own listing is about UC), so the relevant count is a cleaning decision, not a measurement; one-line praise and complaints drop out.
 - Every post comes from UC's own app-store listings, so the corpus cannot say what people do when UC is never mentioned, and cannot separate UC from its app.
 - The InstaHelp filter is a keyword rule over the whole post, so a mixed post that also contains non-InstaHelp evidence gets dropped. Corrected case logged in section 3.
-- App-store reviews are written after a booking, so pre-booking fields are nearly empty: just 1 of 945 relevant items name a symptom rather than a service, so the 'unsure what the problem is or who fixes it' area cannot be judged from this corpus.
+- App-store reviews are written after a booking, so pre-booking fields are nearly empty: just 1 of 1801 relevant items name a symptom rather than a service, so the 'unsure what the problem is or who fixes it' area cannot be judged from this corpus.
 - Cities and household details are self-reported or absent, so segment cuts rely on the small share of posts that name them.

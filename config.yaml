@@ -88,7 +88,7 @@ opportunity_areas:
     name: UC not recalled for the next job
     step: UC considered
     influence: 1.0
-    rule: "reason:didnt_think_of_uc OR (stage:next_need AND provider_not_uc)"
+    rule: "reason:didnt_think_of_uc OR (later_need AND provider_not_uc)"
   - id: diagnosis_gap
     name: Unsure what the problem is or who fixes it
     step: UC considered
@@ -113,7 +113,7 @@ opportunity_areas:
     name: Nothing happens after the job; expectations unmet
     step: UC considered
     influence: 1.0
-    rule: "stage:post_service AND expectation_present"
+    rule: "stage:after AND expectation_present"
   - id: landlord_absorbs
     name: Landlord or society handles repairs
     step: Need arises
