@@ -559,15 +559,48 @@ if view == "Quality":
     card(c2, "Check 2 · Labels from a fixed list", "Set before reading",
          "Every label (service, journey moment, reason...) must come from a list written before looking at the "
          "data. Anything else is rejected.")
+    n_lab = g["labelled"] if g else 0
+    n_dis = len(g["disagreements"]) if g else 0
     card(c3, "Check 3 · Hand-labelled sample",
-         f"{g['overall_agreement_%']}% agreement" if g else f"{done} of {len(golden) or 20} labelled",
+         f"{n_lab * len(g['per_field']) - n_dis} of {n_lab * len(g['per_field'])}" if g
+         else f"{done} of {len(golden) or 20} labelled",
+         (f"labels match. {n_lab} posts, 5 from each source, were labelled by hand without seeing the AI's answer, "
+          "then compared question by question.") if g else
          "20 posts, 5 from each source, labelled by hand without seeing the AI's answer, then compared field by "
-         "field." + ("" if g else " Result appears here once labelling is finished."))
+         "field. Result appears here once labelling is finished.")
     if g:
-        st.write("")
-        per = pd.DataFrame(g["per_field"]).T
-        st.markdown("**Agreement by field**")
-        st.dataframe(per, width="stretch")
+        st.markdown("### Hand labels vs AI, question by question")
+        st.markdown(f"<div class='n' style='margin-top:-.4rem'>Out of {n_lab} posts, how many got the same answer. "
+                    "Where they differ most is shown underneath, so you can judge whose reading is better.</div>",
+                    unsafe_allow_html=True)
+        names = {"relevant": "Is it about a home service?", "category": "Which service",
+                 "need_segment": "Type of need", "journey_stage": "Moment in the journey",
+                 "repeat_signal": "Did they say they'd book again", "provider_used": "Who did the job",
+                 "problem_framing": "Describes the problem or names the service",
+                 "knew_who_to_call": "Knew who to call", "reason_codes": "Reasons given (all must match)"}
+        plain = {"True": "yes", "False": "no", "none": "not said", "uc": "Urban Company", "unclear": "can't tell",
+                 "general": "general", "service_day": "the visit", "need_trigger": "noticing the problem",
+                 "choosing_provider": "choosing who to call", "post_service": "after the job",
+                 "service": "names the service", "symptom": "says what's wrong", "": "nothing"}
+        dis = pd.DataFrame(g["disagreements"])
+        if not dis.empty:
+            dis[["you", "ai"]] = dis[["you", "ai"]].map(lambda v: plain.get(v, v.replace("_", " ")))
+        rows = []
+        for f in g["per_field"]:
+            d = dis[dis["field"] == f] if not dis.empty else dis
+            top = ""
+            if len(d):
+                (you, ai), k = d.groupby(["you", "ai"]).size().idxmax(), d.groupby(["you", "ai"]).size().max()
+                if k > 1:
+                    top = (f"Most common difference ({k} posts): hand said “{esc(you or 'nothing')}”, "
+                           f"AI said “{esc(ai or 'nothing')}”")
+            rows.append((names.get(f, f), n_lab - len(d), top))
+        rows.sort(key=lambda r: -r[1])
+        st.markdown("".join(
+            f"<div class='rk' style='grid-template-columns:1fr 120px'><div class='l'>{esc(nm)}"
+            + (f"<br><span style='color:{MUTED};font-size:.85rem'>{top}</span>" if top else "")
+            + f"</div><div class='v'>{same} of {n_lab}</div></div>" for nm, same, top in rows),
+            unsafe_allow_html=True)
 
     st.markdown("### Mistakes caught and fixed")
     st.markdown("<div class='n' style='margin-top:-.4rem'>What went wrong along the way, and what changed because of "

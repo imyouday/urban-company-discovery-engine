@@ -145,7 +145,10 @@ skipped: their terms forbid automated collection.
 
 - **Quotes are real.** Every quote shown is checked against the original post; mismatches are deleted automatically.
 - **Labels from a fixed list,** written before reading the data.
-- **Blind hand check.** 20 posts (5 per source) labelled by hand without seeing the AI's labels, compared field by field.
+- **Blind hand check.** 20 posts (5 per source) labelled by hand without seeing the AI's labels, compared question by
+  question: **119 of 180 labels match**. Closest on service, relevance and type of need (15–20 of 20); furthest on
+  reasons given (5 of 20 match exactly), who did the job and whether the writer knew who to call (11 of 20 each).
+  Labelling page: `label_golden.py`.
 - **Mistakes caught and fixed:** a 50-post trial led to 4 rule fixes; five-star reviews wrongly dropped were re-read
   (180 kept, 14 dropped, was 91 / 103); a counting error that doubled one opportunity was fixed before ranking.
 

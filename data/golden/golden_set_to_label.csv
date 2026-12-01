@@ -1,7 +1,7 @@
 id,source,text,human_relevant,human_category,human_need_segment,human_journey_stage,human_repeat_signal,human_provider_used,human_problem_framing,human_knew_who_to_call,human_reason_codes,notes
-appstore:c544bf23dc8502e0,appstore,"Poor Service with Zero Support Just earn from Client and don't bother if service is delivered properly, Pathetic Service and Customer Support",,,,,,,,,,
-appstore:6c1a4160d1ebf246,appstore,Mr Jay Low rating is due to your senseless Chatbot. Unable to reach a human incase ur chatbot doesn’t work sensibly,,,,,,,,,,
-appstore:c6d876f488f55308,appstore,Policy Prices are opportunistic. Tendency to offer high priced short duration 45mt/ 1 hour service.Frequent cancellations.,,,,,,,,,,
+appstore:c544bf23dc8502e0,appstore,"Poor Service with Zero Support Just earn from Client and don't bother if service is delivered properly, Pathetic Service and Customer Support",false,none,none,general,none,none,none,unclear,,
+appstore:6c1a4160d1ebf246,appstore,Mr Jay Low rating is due to your senseless Chatbot. Unable to reach a human incase ur chatbot doesn’t work sensibly,false,none,none,general,none,none,none,unclear,,
+appstore:c6d876f488f55308,appstore,Policy Prices are opportunistic. Tendency to offer high priced short duration 45mt/ 1 hour service.Frequent cancellations.,true,home_cleaning_regular,routine_care,booking,none,none,none,unclear,price_perception,
 appstore:3d56361f3ab5a48b,appstore,"Bad experience, No Accountability & Extremely Poor Customer Support of the I had a really bad experience with Urban Company, and I’m extremely disappointed with the way this entire situation has been handled.
 
 I purchased a 3-day package and completed bookings for the first two days. However, the professional scheduled for the third day never showed up.
@@ -10,27 +10,27 @@ What I don’t understand is that if your assigned professional is unavailable o
 
 Why should the customer have to suffer because of an issue at your end? I booked the service for a specific day because I needed it that day. I don’t necessarily need it on some other day. Why should I have to keep waiting or adjust my schedule because your team couldn’t fulfil the booking?
 
-What makes the experience even worse is that when I try to contact customer support, I’m only directed to an AI chatbot. There is no option to ",,,,,,,,,,
-appstore:11b2567eee56d06d,appstore,Native lock is not working properly Native lock is useless product,,,,,,,,,,
-playstore:1305c3425b36188f,playstore,"Every technician that is visiting for AC repair offering private gas refill service and later if problem reoccurs neither technician, nor company takes responsibility. This is really annoying and frustration as in the end, only the consumer will suffer.",,,,,,,,,,
-playstore:5a7962dc270a6350,playstore,need to focus on spa service for women and also unnecessary added platform fees. As per the price quality of service has to maintain,,,,,,,,,,
-playstore:bede716a162f3346,playstore,pricing very high,,,,,,,,,,
-playstore:f5f6e5f4a27a1b8f,playstore,हमे जो काम करवाना हैl उस काम मे जो एक्स्पर्ट हैl सिर्फ उसे ही आपने हमारे तरफ भेजना चाहिएl क्योंकी उन्हे फिर वो काम बताने में समय जाता हैl या तो फिर हमे भी उसके साथ काम मे हात बटाना पडता हैl,,,,,,,,,,
-playstore:f73bb5fe2947e87a,playstore,best service. but no timings. first 2 days ok. next no service. worst,,,,,,,,,,
-reddit:ee46acd520ccd30f,reddit,Can anyone suggest me a good dentist but also who would charge less for a deep cleaning of teeth?,,,,,,,,,,
+What makes the experience even worse is that when I try to contact customer support, I’m only directed to an AI chatbot. There is no option to ",true,none,none,service_day,none,uc,none,yes,pro_no_show_or_delay;app_or_support_issue,
+appstore:11b2567eee56d06d,appstore,Native lock is not working properly Native lock is useless product,true,appliance_repair,reactive_repairs,need_trigger,none,none,symptom,unclear,other,
+playstore:1305c3425b36188f,playstore,"Every technician that is visiting for AC repair offering private gas refill service and later if problem reoccurs neither technician, nor company takes responsibility. This is really annoying and frustration as in the end, only the consumer will suffer.",true,ac_repair,reactive_repairs,post_service,none,none,symptom,yes,quality_issue,
+playstore:5a7962dc270a6350,playstore,need to focus on spa service for women and also unnecessary added platform fees. As per the price quality of service has to maintain,true,salon_spa,routine_care,general,none,none,service,yes,price_perception,
+playstore:bede716a162f3346,playstore,pricing very high,false,none,none,general,none,none,none,unclear,,
+playstore:f5f6e5f4a27a1b8f,playstore,हमे जो काम करवाना हैl उस काम मे जो एक्स्पर्ट हैl सिर्फ उसे ही आपने हमारे तरफ भेजना चाहिएl क्योंकी उन्हे फिर वो काम बताने में समय जाता हैl या तो फिर हमे भी उसके साथ काम मे हात बटाना पडता हैl,true,none,none,general,none,none,none,yes,trust_safety;quality_issue,
+playstore:f73bb5fe2947e87a,playstore,best service. but no timings. first 2 days ok. next no service. worst,true,none,none,general,none,none,none,yes,good_experience,
+reddit:ee46acd520ccd30f,reddit,Can anyone suggest me a good dentist but also who would charge less for a deep cleaning of teeth?,false,none,none,general,none,none,none,unclear,,
 reddit:a92598576c7da612,reddit,"LAST TRY,
 My family and I were also facing the same issue in Hyderabad.
 As a last try, I brought 'Hit Roach Gel' and placed two drops all around the house.
-It's been two months now, and it's working perfectly.",,,,,,,,,,
-reddit:2e8a52c569fea0f3,reddit,They upsell a lot. Don't fall for it. They tried to upsell the LMS aligners thing when I went for cleaning. They initially quoted 74k but when I didn't show any interest they called after a few days and reduced it to 45k. I was never interested in the first place so ignored them,,,,,,,,,,
-reddit:0adf64b0b9baf722,reddit,Also did you consider Native M1 by Urban Company if so what made you choose atomberg I am asking as we are considering buying one,,,,,,,,,,
+It's been two months now, and it's working perfectly.",true,pest_control,planned_maintenance,need_trigger,none,diy,both,yes,small_job_mismatch,
+reddit:2e8a52c569fea0f3,reddit,They upsell a lot. Don't fall for it. They tried to upsell the LMS aligners thing when I went for cleaning. They initially quoted 74k but when I didn't show any interest they called after a few days and reduced it to 45k. I was never interested in the first place so ignored them,false,none,none,general,none,none,none,unclear,,
+reddit:0adf64b0b9baf722,reddit,Also did you consider Native M1 by Urban Company if so what made you choose atomberg I am asking as we are considering buying one,true,installation,one_off,need_trigger,none,none,service,yes,good_experience,
 reddit:5f804d26de895236,reddit,"Pest Control Service We are moving to another home in the same building and we know there are lot of cockroaches in that house. So want to opt for pest(cockroach) control before moving.
 
-Any reliable service provider for the same?",,,,,,,,,,
-youtube:11a50cce951a592d,youtube,Tumhara video dekhta hun toa mujhe v bht garv anubhav hota hai... ❤😌,,,,,,,,,,
+Any reliable service provider for the same?",true,pest_control,planned_maintenance,need_trigger,none,none,both,yes,didnt_think_of_uc,
+youtube:11a50cce951a592d,youtube,Tumhara video dekhta hun toa mujhe v bht garv anubhav hota hai... ❤😌,false,none,none,general,none,none,none,unclear,,
 youtube:b41367de7eb944ca,youtube,"Easier said than done . The major culprit is the builder from whom you bought . The construction quality is so poor that the outer plaster develops cracks in no time . This is a modern corrupt hazard .
 
-My apartment is on the 13th floor and my outside wall is damaged how do you think i am supposed to repair it if the building association is not ready .",,,,,,,,,,
-youtube:3da32510b77ad9b5,youtube,Jisko aap log ghar bula rahi ho kam karne ke liye vaha bhi ek insaan janvar nahi,,,,,,,,,,
-youtube:e6bd9daf68fa4330,youtube,"Sardar ji 🙏🏻 doing hardwork,struggling yet  didn't want money he has another level of kindness. God bless you sir❤",,,,,,,,,,
-youtube:b8ccb375f154030b,youtube,Fir kuch dino baad gas leakage hoga...Most of the mechanics are untrained.,,,,,,,,,,
+My apartment is on the 13th floor and my outside wall is damaged how do you think i am supposed to repair it if the building association is not ready .",true,waterproofing,reactive_repairs,need_trigger,none,none,symptom,yes,need_not_recurring,
+youtube:3da32510b77ad9b5,youtube,Jisko aap log ghar bula rahi ho kam karne ke liye vaha bhi ek insaan janvar nahi,false,none,none,general,none,none,none,unclear,,
+youtube:e6bd9daf68fa4330,youtube,"Sardar ji 🙏🏻 doing hardwork,struggling yet  didn't want money he has another level of kindness. God bless you sir❤",false,none,none,general,none,none,none,unclear,,
+youtube:b8ccb375f154030b,youtube,Fir kuch dino baad gas leakage hoga...Most of the mechanics are untrained.,true,other,none,post_service,none,none,symptom,yes,quality_issue,

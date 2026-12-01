@@ -120,7 +120,10 @@ don't involve UC; where a provider is named, it's most often DIY (32) or a local
    relevant" (short praise, praise of a named professional). That would have deleted the positive side and
    made the data even more negative. The rule was rewritten, 142 reviews were re-tagged, and the result is 180
    relevant vs 14 not. The before-fix file is kept as `data/processed/tagged_wave1_before_fix.jsonl`.
-3. **Golden set:** 20 posts (5 per source) in `data/golden/golden_set_to_label.csv`, all label columns blank.
+3. **Golden set:** 20 posts (5 per source) in `data/golden/golden_set_to_label.csv`, labelled by hand, blind, on 2 Dec
+   with `label_golden.py`. 119 of 180 labels match the AI. Biggest gaps: who did the job (on 9 app reviews the AI said
+   Urban Company, the hand label said not stated), knew who to call (9 posts: hand said yes, AI said can't tell),
+   and reasons given (5 of 20 match exactly).
    The AI's answers sit in a separate file so the labelling stays blind. Agreement shows on the dashboard's
    Quality tab once labelled.
 
