@@ -9,7 +9,7 @@ import streamlit as st
 
 from src.analysis import LEFT, add_weights, bias_panel, load_tagged, score_opportunities, segment_table, \
     tag_opportunities
-from src.common import load_config, read_runlog
+from src.common import TAGGED, load_config, read_runlog
 from src.evaluate import BLIND as GOLDEN_FILE, CORRECTIONS, score_golden
 from src.themes import load_company_claims, load_themes
 
@@ -180,11 +180,11 @@ def headline(text: str, n: int, what: str):
 
 # ------------------------------------------------------------------ data + filters
 @st.cache_data(show_spinner=False)
-def data():
+def data(version: int):  # version = data file size, so new data always reloads after a deploy
     return tag_opportunities(add_weights(load_tagged()))
 
 
-df_all = data()
+df_all = data(TAGGED.stat().st_size)
 with st.sidebar:
     st.markdown("**Filters**")
     src_opts = sorted(df_all["source"].unique())
