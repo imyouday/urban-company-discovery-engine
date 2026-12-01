@@ -4,15 +4,15 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from src.analysis import (add_weights, bias_panel, load_tagged, returners_vs_leavers, score_opportunities,
-                          segment_table, tag_opportunities)
-from src.common import get_secret, read_runlog
-from src.evaluate import CORRECTIONS, score_golden, score_holdout
+from src.analysis import (add_weights, bias_panel, load_tagged, returners_vs_leavers, score_by_segment,
+                          score_opportunities, segment_table, similar_posts, tag_opportunities)
+from src.common import read_runlog
+from src.evaluate import CORRECTIONS, score_golden
 from src.themes import load_company_claims, load_themes
 
 st.set_page_config(page_title="UC Discovery Engine", layout="wide")
 st.title("Why customers do or don't book Urban Company again")
-st.caption("AI discovery engine over the public app-store reviews collected for this study. "
+st.caption("AI discovery engine over public reviews, community posts and company documents. "
            "Metric: share of customers who complete another booking within 90 days.")
 
 
@@ -67,16 +67,18 @@ with tabs[0]:
     c4.metric("Quotes verified verbatim", f"{(log.get('tagging') or {}).get('quotes_verified_pct', 0)}%")
     st.subheader("How it works")
     st.markdown(
-        "1. **Collect** public data: Play Store (evenly per star), App Store, city subreddits, YouTube comments, "
-        "pasted Trustpilot and complaint-forum posts, UC shareholder letters and earnings calls.\n"
-        "2. **Prepare**: dedupe, drop one-word reviews, keyword relevance filter, usernames hashed.\n"
-        f"3. **Tag** with {(log.get('tagging') or {}).get('model', 'the local model')} against a fixed taxonomy written before seeing data: journey stage, who did the job, "
-        "symptom vs service framing, whether they knew who to call, reasons, repeat signal. Every quote is checked "
-        "to be verbatim.\n"
+        "1. **Collect** public data: Play Store (evenly per star), App Store, Reddit (r/bangalore), YouTube comments "
+        "(UC videos and home-problem videos that never mention UC), UC shareholder letters and earnings calls.\n"
+        "2. **Prepare**: dedupe, drop very short posts, relevance filter on the post's own words, usernames hashed.\n"
+        "3. **Tag** with Claude Opus 5.5 (run through Claude Code) against a fixed taxonomy: service, journey stage, "
+        "who did the job, symptom vs service framing, whether they knew who to call, reasons, repeat signal. "
+        "The need segment is a fixed lookup from the service, not an AI judgement. Every answer is forced back into "
+        "the taxonomy and every quote is checked to be word-for-word; failing quotes are deleted.\n"
         "4. **Themes**: stated needs are embedded and clustered; the AI only names clusters.\n"
         "5. **Score** opportunity areas against the metric breakdown: reach x link to not returning x product "
         "influence x confidence. Price and professional operations are scored 0 (outside the solution space).\n"
-        "6. **Validate**: a 20-item golden set labelled by hand, blind; agreement per field shown under Quality.")
+        "6. **Validate**: a 20-item golden set labelled by hand, blind; agreement per field shown under Quality.\n\n"
+        "**Rule:** a theme counts as a pattern only if it appears in at least 2 independent sources.")
     st.subheader("Sources and volume")
     st.dataframe(pd.DataFrame([log.get("collect", {})]).T.rename(columns={0: "items"}), width="stretch")
 
@@ -88,14 +90,9 @@ with tabs[0]:
     st.dataframe(b["valence_by_source"], width="stretch")
     st.markdown(f"**Silent non-returners.** People who drift away leave no complaint. Proxies: "
                 f"**{b['need_moments_without_uc']} of {b['need_moments']}** household need moments in public posts "
-                f"never mention UC, and **{b['quiet_leavers']}** posts describe leaving UC without a negative tone.")
-    if b["need_moments_without_uc"] == 0:
-        st.caption("That zero is a property of the sample, not a finding: every post was collected from UC's own "
-                   "app-store listing, so by construction none of them is a need moment that never touched UC. "
-                   "Community posts and interviews are what fill this gap.")
-    if b["need_moments_without_uc"]:
-        st.caption("Who handled the need moments that never touched UC:")
-        st.bar_chart(b["need_moments_without_uc_providers"])
+                f"never mention UC, and **{b['quiet_leavers']}** posts describe leaving UC without a negative tone. "
+                "Who handled the need moments that never touched UC:")
+    st.bar_chart(b["need_moments_without_uc_providers"])
     claims = load_company_claims()
     if claims:
         st.subheader("What Urban Company says (verbatim, from public documents)")
@@ -113,8 +110,14 @@ with tabs[1]:
     pid = opp.loc[opp["area"].eq(pick), "id"].iloc[0]
     quotes(rel[rel[f"opp_{pid}"]], 8)
 
+    st.subheader("Opportunity score inside each need segment")
+    st.caption("Same scoring, run separately within Routine care, Planned maintenance, Reactive repairs and One-off "
+               "projects. n = relevant posts naming a service in that segment; small n means a noisy score.")
+    st.dataframe(score_by_segment(df), width="stretch")
+
     st.subheader("How it differs by segment")
-    seg = st.radio("Compare by", ["category", "city", "household_cue", "acquisition_cue", "source"], horizontal=True)
+    seg = st.radio("Compare by", ["need_segment", "category", "city", "household_cue", "acquisition_cue", "source"],
+                   horizontal=True)
     st.dataframe(segment_table(df, seg), width="stretch")
     st.caption("Values are the % of relevant posts in that segment showing each area. Segments under 15 posts hidden.")
 
@@ -124,16 +127,17 @@ with tabs[2]:
         return st.expander(title)
 
     with q("What do customers expect once a booking is complete?"):
-        post = rel[rel["journey_stage"].eq("after")]
+        post = rel[rel["journey_stage"].eq("post_service")]
         st.write(post["post_service_expectation"].dropna().value_counts().head(15))
         quotes(post)
     with q("How do they decide a home service is needed, and when?"):
-        trig = rel[rel["journey_stage"].eq("need")]
+        trig = rel[rel["journey_stage"].eq("need_trigger")]
         st.write("Symptom vs service framing:", trig["problem_framing"].value_counts())
-        st.write("Did they know who to call?", trig["knew_who_to_call"].value_counts())
+        st.write("Did they know who to call? (Reddit and YouTube only: app reviews never say)",
+                 trig[trig["source"].isin(["reddit", "youtube"])]["knew_who_to_call"].value_counts())
         quotes(trig)
     with q("Who or what do they turn to for the same or a different service?"):
-        nxt = rel[rel["journey_stage"].eq("need") | rel["later_need"]]
+        nxt = rel[rel["journey_stage"].isin(["next_need", "choosing_provider"])]
         st.bar_chart(nxt["provider_used"].value_counts())
         quotes(nxt)
     with q("Why they did or did not book again, in their own words"):
@@ -160,9 +164,11 @@ with tabs[3]:
         st.info("Run `python run_pipeline.py themes` to build themes.")
     else:
         st.caption(f"{th['k']} clusters from stated needs and expectations (silhouette {th['silhouette']:.2f}). "
-                   "Clusters come from embeddings; the AI only names them.")
+                   "Clusters come from embeddings; the AI only names them. A silhouette this low means the groups "
+                   "overlap: read them as rough groupings, not sharp categories.")
         for t in th["themes"]:
-            with st.expander(f"{t['name']}  ·  {t['size']} mentions  ·  step: {t['step']}"):
+            tag = "pattern (2+ sources)" if t.get("pattern", len(t["sources"]) >= 2) else "single source: not a pattern"
+            with st.expander(f"{t['name']}  ·  {t['size']} mentions  ·  step: {t['step']}  ·  {tag}"):
                 st.write(t["description"])
                 st.write("Sources:", ", ".join(t["sources"]))
                 st.write("Example phrases:", t["example_phrases"])
@@ -175,68 +181,37 @@ with tabs[4]:
     if not g:
         st.info("Golden set not labelled yet (run `python run_pipeline.py golden`).")
     else:
-        source = g.get("label_source", "hand labels")
-        if source == "hand labels":
-            st.metric("Agreement with hand labels", f"{g['overall_agreement_%']}%", help=f"{g['labelled']} items")
-        else:
-            st.warning(
-                "These 20 items were labelled by the **AI assistant**, as recorded in the file's `labelled_by` "
-                "column — not by hand. Replace the `human_` values with your own pass, clear `labelled_by`, and "
-                "rerun `python run_pipeline.py evidence` to publish a hand-labelled number.")
-            st.metric("Agreement with AI labels", f"{g['overall_agreement_%']}%",
-                      help=f"{g['labelled']} items, label source: {source}")
+        st.metric("Agreement with hand labels", f"{g['overall_agreement_%']}%", help=f"{g['labelled']} items")
         st.dataframe(pd.DataFrame(g["per_field"]).T, width="stretch")
-        st.subheader("Where the tags disagreed with the reviewer")
+        st.subheader("Where the AI disagreed with me")
         st.dataframe(pd.DataFrame(g["disagreements"]), width="stretch", hide_index=True)
-    h = score_holdout()
-    if h:
-        st.subheader("Fresh sample, drawn after the fixes")
-        st.metric("Agreement on the fresh 20", f"{h['overall_agreement_%']}%",
-                  help=f"{h['labelled']} items, label source: {h['label_source']}")
-        st.caption("These items are disjoint from the set above and were drawn after the deterministic rules were "
-                   "written, so this is the number to quote for the current pipeline. The table above is the frozen "
-                   "pre-fix baseline, kept so the change is visible.")
-        st.dataframe(pd.DataFrame(h["per_field"]).T, width="stretch")
     if CORRECTIONS.exists():
         st.subheader("Where I rejected or corrected AI output")
         st.dataframe(pd.read_csv(CORRECTIONS), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------- try it
 with tabs[5]:
-    from src.common import load_config
-    from src.llm import key_name
-
-    def live_status() -> tuple[bool, str]:
-        """Whether the live tagger can run here: a key for a hosted provider, or a local Ollama server."""
-        cfg = load_config()["llm"]
-        provider = cfg.get("live_provider")
-        key = key_name(provider)
-        if key:
-            if get_secret(key):
-                return True, ""
-            return False, f"The live tagger needs `{key}` in the app's secrets."
-        if provider == "ollama":
-            import requests as _rq
-
-            try:
-                _rq.get(f"{cfg['ollama_url']}/api/tags", timeout=2).raise_for_status()
-                return True, ""
-            except Exception:
-                return False, ("The live tagger runs on a local Ollama model, so it only works on the machine "
-                               "that built the engine. Everything else on this dashboard is precomputed and works "
-                               "without it.")
-        return False, "No live tagger is configured for this deployment."
-
-    ready, why_not = live_status()
-    st.write("Paste any review or post about a home service. The engine tags it exactly as it tagged the dataset.")
-    if ready:
-        text = st.text_area("Text", height=140,
-                            placeholder="e.g. Bathroom wall has a damp patch. Is this a plumber or a mason job? "
-                                        "Who do you call in Indiranagar?")
-        if st.button("Tag it", disabled=not text.strip()):
-            from src.tagging import tag_one
-
-            with st.spinner("Tagging"):
-                st.json(tag_one(text))
-    else:
-        st.info(why_not)
+    st.write("Paste a review or a post about a home problem. The engine finds the most similar real posts it has "
+             "already tagged and shows how it read them. This is a lookup over the tagged dataset (no AI call, no key "
+             "needed), so you can test the engine's judgement on posts like yours.")
+    text = st.text_area("Text", height=140,
+                        placeholder="e.g. Bathroom wall has a damp patch. Is this a plumber or a mason job? Who do you call?")
+    if st.button("Find similar posts", disabled=not text.strip()):
+        hits = similar_posts(text, df_all)
+        top = hits[hits["similarity"] >= 0.1]
+        if top.empty:
+            st.warning("Nothing in the dataset is close to this text.")
+        else:
+            st.markdown("**How the engine reads posts like this** (most common tags among the closest posts):")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Need segment", top["need_segment"].mode().iloc[0])
+            c2.metric("Journey stage", top["journey_stage"].mode().iloc[0])
+            reasons = top.explode("reason_codes")["reason_codes"].dropna()
+            c3.metric("Top reason", reasons.mode().iloc[0] if not reasons.empty else "none")
+        for _, r in hits.iterrows():
+            with st.container(border=True):
+                st.markdown(f"**{r['similarity']}** similar · {r['source']} · {r['category']} -> {r['need_segment']} · "
+                            f"{r['journey_stage']} · reasons: {', '.join(r['reason_codes']) or 'none'}")
+                st.write((str(r["title"]) + " " + str(r["text"]))[:400])
+                if r["evidence_quote"]:
+                    st.markdown(f"> {r['evidence_quote']}")

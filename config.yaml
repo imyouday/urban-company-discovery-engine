@@ -1,18 +1,17 @@
 # Discovery engine configuration. Edit this file, not the code.
 
 llm:
-  provider: ollama                   # local qwen2.5:3b; no API quota and fully reproducible
-  ollama_model: qwen2.5:3b           # 7B cannot load on this machine (~2 GB free RAM)
+  provider: ollama                   # ollama = free, unlimited, runs on your laptop | groq | gemini
+  ollama_model: qwen2.5:7b           # pull once with: ollama pull qwen2.5:7b
   ollama_url: http://localhost:11434
-  live_provider: ollama              # dashboard "Try it" uses the local model; no API key needed
-  model: qwen/qwen3.8-27b            # Groq model; confirmed present in /v1/models
+  live_provider: groq                # the deployed dashboard's "Try it" box (a few calls a day, well within free limits)
+  model: llama-3.3-70b-versatile     # Groq model; check console.groq.com/docs/models if renamed
   gemini_model: gemini-2.5-flash     # used only if a provider is gemini
   embedding_provider: local          # local = free sentence-transformers on your laptop; or gemini
   embedding_model: all-MiniLM-L6-v2
-  num_ctx: 4096                      # fits the prompt without 7B's memory failure
-  batch_size: 4                      # 3b head-to-head: 9.8s/item, all batches returned
-  seconds_between_calls: 0           # local model: no rate limit to respect
-  max_items_to_tag: 3000             # Stage 5 reviewed; tag the full prepared set
+  batch_size: 4                      # items per tagging call (small batches suit a 7B local model)
+  seconds_between_calls: 0           # no rate limit locally; set 15 for groq
+  max_items_to_tag: 3000             # safety cap on cost and time
 
 sources:
   playstore:
@@ -31,7 +30,7 @@ sources:
   reddit:
     enabled: true
     user_agent: "uc-discovery-research/0.1 (student research project)"
-    subreddits: [bangalore, mumbai, delhi, pune, hyderabad, chennai, gurgaon, noida, kolkata, india, AskIndia]
+    subreddits: [bangalore, mumbai, delhi, hyderabad]   # cut from 11 for PullPush rate limits; 4 big metros
     queries:
       - urban company
       - urbanclap
@@ -45,8 +44,8 @@ sources:
       - appliance repair
       - who to call
     posts_per_query: 50
-    comments_for_top_posts: 8        # fetch comment threads for the top posts per query
-    seconds_between_requests: 2
+    comments_for_top_posts: 4        # comment threads for the top posts per query (was 8; cut for PullPush rate limits)
+    seconds_between_requests: 6      # PullPush allows only a few requests a minute (429 at 2 s)
 
   youtube:
     enabled: true                    # needs YOUTUBE_API_KEY; skipped if missing
@@ -55,6 +54,12 @@ sources:
       - urban company deep cleaning
       - urban company AC service experience
       - home cleaning service india review
+      - AC not cooling what to do india
+      - geyser not heating problem solution
+      - kitchen sink leakage fix india
+      - how to find a good electrician india
+      - plumber kaise dhundhe
+      - wall seepage solution india
     videos_per_query: 5
     comments_per_video: 100
 
@@ -75,11 +80,11 @@ relevance_keywords:
 # Bias correction for Play Store: the app's public overall rating histogram (percent of all ratings per star).
 # Copy these from the Play Store listing before running the analysis. Leave as null to skip reweighting.
 playstore_rating_distribution:
-  5: 86.25
-  4: 9.36
+  5: 86.27
+  4: 9.35
   3: 1.12
   2: 0.41
-  1: 2.86
+  1: 2.85
 
 # Opportunity areas: how tagged fields map to the business metric's steps.
 # influence: 1 = product can move it from the customer side, 0.5 = partly, 0 = outside the solution space.
@@ -88,7 +93,7 @@ opportunity_areas:
     name: UC not recalled for the next job
     step: UC considered
     influence: 1.0
-    rule: "reason:didnt_think_of_uc OR (later_need AND provider_not_uc)"
+    rule: "reason:didnt_think_of_uc OR (stage:next_need AND provider_not_uc)"
   - id: diagnosis_gap
     name: Unsure what the problem is or who fixes it
     step: UC considered
@@ -113,7 +118,7 @@ opportunity_areas:
     name: Nothing happens after the job; expectations unmet
     step: UC considered
     influence: 1.0
-    rule: "stage:after AND expectation_present"
+    rule: "stage:post_service AND expectation_present"
   - id: landlord_absorbs
     name: Landlord or society handles repairs
     step: Need arises

@@ -65,7 +65,7 @@ def _ollama(prompt: str, system: str | None, temperature: float):
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     resp = requests.post(f"{cfg['ollama_url']}/api/chat", timeout=600, json={
         "model": cfg["ollama_model"], "messages": messages, "stream": False, "format": "json",
-        "options": {"temperature": temperature, "num_ctx": load_config()["llm"].get("num_ctx", 4096)},
+        "options": {"temperature": temperature, "num_ctx": 8192},
     })
     resp.raise_for_status()
     return _parse_json(resp.json()["message"]["content"])

@@ -1,173 +1,28 @@
 {
   "collect": {
     "playstore": 2000,
-    "appstore": 500,
-    "reddit": 0,
-    "youtube": 0,
+    "appstore": 450,
+    "youtube": 1949,
     "manual": 0,
-    "company_docs": 0
+    "company_docs": 493,
+    "reddit": 1256
   },
   "prepare": {
-    "raw_total": 2500,
-    "after_dedup": 2064,
-    "after_relevance_filter": 2064
+    "raw_total": 5655,
+    "after_dedup": 4813,
+    "after_relevance_filter": 3346
   },
   "tagging": {
-    "tagged_total": 2064,
-    "failed_this_run": 0,
-    "relevant": 945,
+    "tagged_total": 3346,
+    "relevant": 2524,
     "quotes_verified_pct": 100.0,
-    "model": "qwen2.5:3b"
+    "model": "claude-opus-5-5 via Claude Code (Pro plan), validated by tagging._clean"
+  },
+  "company_docs": {
+    "passages_scanned": 493,
+    "claims_kept": 31
   },
   "themes": {
-    "phrases": 100,
-    "k": 12,
-    "silhouette": 0.576
-  },
-  "golden_set": {
-    "labelled": 20,
-    "label_source": "AI labels (not hand labels)",
-    "overall_agreement_%": 54.0,
-    "per_field": {
-      "relevant": {
-        "agreement_%": 75.0,
-        "kappa": 0.47
-      },
-      "category": {
-        "agreement_%": 50.0,
-        "kappa": 0.36
-      },
-      "journey_stage": {
-        "agreement_%": 40.0,
-        "kappa": 0.26
-      },
-      "repeat_signal": {
-        "agreement_%": 95.0,
-        "kappa": 0.0
-      },
-      "provider_used": {
-        "agreement_%": 55.0,
-        "kappa": 0.22
-      },
-      "problem_framing": {
-        "agreement_%": 65.0,
-        "kappa": 0.32
-      },
-      "knew_who_to_call": {
-        "agreement_%": 0.0,
-        "kappa": -0.01
-      },
-      "reason_codes": {
-        "agreement_%": 52.1,
-        "kappa": null
-      }
-    }
-  },
-  "postrules": {
-    "rows": 2064,
-    "journey_stage_before": {
-      "general": 1020,
-      "booking": 414,
-      "need": 258,
-      "visit": 217,
-      "after": 155
-    },
-    "journey_stage_after": {
-      "general": 1020,
-      "booking": 414,
-      "need": 258,
-      "visit": 217,
-      "after": 155
-    },
-    "category_before": {
-      "none": 1544,
-      "cleaning": 213,
-      "salon_spa": 57,
-      "water_purifier": 53,
-      "carpentry": 50,
-      "appliance_repair": 39,
-      "ac": 38,
-      "electrical": 29,
-      "plumbing": 25,
-      "pest_control": 9,
-      "painting": 7
-    },
-    "category_after": {
-      "none": 1544,
-      "cleaning": 213,
-      "salon_spa": 57,
-      "water_purifier": 53,
-      "carpentry": 50,
-      "appliance_repair": 39,
-      "ac": 38,
-      "electrical": 29,
-      "plumbing": 25,
-      "pest_control": 9,
-      "painting": 7
-    },
-    "provider_before": {
-      "uc": 1590,
-      "local_handyman": 282,
-      "none": 90,
-      "diy": 82,
-      "referral_neighbour_or_whatsapp": 8,
-      "family_or_friend": 6,
-      "society_staff": 2,
-      "brand_service_centre": 2,
-      "other_platform": 2
-    },
-    "provider_after": {
-      "uc": 1679,
-      "local_handyman": 283,
-      "diy": 82,
-      "referral_neighbour_or_whatsapp": 8,
-      "family_or_friend": 6,
-      "society_staff": 2,
-      "brand_service_centre": 2,
-      "other_platform": 2
-    },
-    "relevant_before": 1801,
-    "relevant_after": 1801,
-    "reason_codes_before": 921,
-    "reason_codes_after": 921
-  },
-  "holdout": {
-    "labelled": 20,
-    "label_source": "AI labels (not hand labels)",
-    "overall_agreement_%": 72.4,
-    "per_field": {
-      "relevant": {
-        "agreement_%": 95.0,
-        "kappa": 0.77
-      },
-      "category": {
-        "agreement_%": 85.0,
-        "kappa": 0.73
-      },
-      "journey_stage": {
-        "agreement_%": 25.0,
-        "kappa": 0.06
-      },
-      "repeat_signal": {
-        "agreement_%": 85.0,
-        "kappa": -0.03
-      },
-      "provider_used": {
-        "agreement_%": 80.0,
-        "kappa": 0.17
-      },
-      "problem_framing": {
-        "agreement_%": 60.0,
-        "kappa": 0.26
-      },
-      "knew_who_to_call": {
-        "agreement_%": 100.0,
-        "kappa": NaN
-      },
-      "reason_codes": {
-        "agreement_%": 49.2,
-        "kappa": null
-      }
-    }
+    "named_by": "claude-opus-5-5 via Claude Code (names only; clusters from KMeans)"
   }
 }

@@ -1,247 +1,254 @@
 {
- "appstore:f77849a02480115e": {
-  "relevant": false,
+ "appstore:c544bf23dc8502e0": {
+  "relevant": true,
   "category": "none",
-  "journey_stage": "service_day",
+  "need_segment": "none",
+  "journey_stage": "general",
   "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
-   "didnt_think_of_uc"
+   "quality_issue",
+   "app_or_support_issue"
   ]
  },
- "appstore:4ea8483e6cc1b131": {
+ "appstore:6c1a4160d1ebf246": {
   "relevant": true,
-  "category": "cleaning",
-  "journey_stage": "need_trigger",
+  "category": "none",
+  "need_segment": "none",
+  "journey_stage": "general",
   "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
-   "small_job_mismatch"
+   "app_or_support_issue"
   ]
  },
- "appstore:c69ee87ed0b1ef0a": {
+ "appstore:c6d876f488f55308": {
   "relevant": true,
-  "category": "appliance_repair",
+  "category": "instahelp",
+  "need_segment": "none",
   "journey_stage": "booking",
   "repeat_signal": "none",
-  "provider_used": "none",
+  "provider_used": "uc",
   "problem_framing": "service",
-  "knew_who_to_call": "no",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
-   "didnt_think_of_uc"
+   "price_perception",
+   "pro_no_show_or_delay"
   ]
  },
- "appstore:07796ae5df587119": {
+ "appstore:3d56361f3ab5a48b": {
   "relevant": true,
-  "category": "cleaning",
+  "category": "none",
+  "need_segment": "none",
   "journey_stage": "service_day",
   "repeat_signal": "none",
-  "provider_used": "local_handyman",
+  "provider_used": "uc",
   "problem_framing": "service",
-  "knew_who_to_call": "no",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "pro_no_show_or_delay",
+   "slot_unavailable",
+   "app_or_support_issue"
+  ]
+ },
+ "appstore:11b2567eee56d06d": {
+  "relevant": true,
+  "category": "other",
+  "need_segment": "none",
+  "journey_stage": "post_service",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "quality_issue"
+  ]
+ },
+ "playstore:1305c3425b36188f": {
+  "relevant": true,
+  "category": "ac_repair",
+  "need_segment": "reactive_repairs",
+  "journey_stage": "post_service",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "trust_safety",
+   "quality_issue"
+  ]
+ },
+ "playstore:5a7962dc270a6350": {
+  "relevant": true,
+  "category": "salon_spa",
+  "need_segment": "routine_care",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "service",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "quality_issue",
+   "price_perception"
+  ]
+ },
+ "playstore:bede716a162f3346": {
+  "relevant": true,
+  "category": "none",
+  "need_segment": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "price_perception"
+  ]
+ },
+ "playstore:f5f6e5f4a27a1b8f": {
+  "relevant": true,
+  "category": "none",
+  "need_segment": "none",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "quality_issue"
+  ]
+ },
+ "playstore:f73bb5fe2947e87a": {
+  "relevant": true,
+  "category": "none",
+  "need_segment": "none",
+  "journey_stage": "service_day",
+  "repeat_signal": "none",
+  "provider_used": "uc",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
    "pro_no_show_or_delay"
   ]
  },
- "appstore:0f81bdc74c5b7f1d": {
+ "reddit:ee46acd520ccd30f": {
   "relevant": false,
   "category": "none",
+  "need_segment": "none",
   "journey_stage": "general",
   "repeat_signal": "none",
   "provider_used": "none",
   "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "app_or_support_issue"
-  ]
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
  },
- "appstore:aa8595b89ecebbb9": {
-  "relevant": false,
-  "category": "electrical",
-  "journey_stage": "choosing_provider",
+ "reddit:a92598576c7da612": {
+  "relevant": true,
+  "category": "pest_control",
+  "need_segment": "planned_maintenance",
+  "journey_stage": "general",
   "repeat_signal": "none",
   "provider_used": "diy",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception",
-   "didnt_think_of_uc"
-  ]
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
  },
- "appstore:88ad9b69819722d7": {
-  "relevant": true,
-  "category": "appliance_repair",
-  "journey_stage": "post_service",
-  "repeat_signal": "did_not_return",
-  "provider_used": "uc",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
- },
- "appstore:54510bcfdceac8ee": {
+ "reddit:2e8a52c569fea0f3": {
   "relevant": false,
   "category": "none",
-  "journey_stage": "need_trigger",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "app_or_support_issue"
-  ]
- },
- "appstore:59e2fcf983812384": {
-  "relevant": true,
-  "category": "cleaning",
-  "journey_stage": "need_trigger",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "didnt_think_of_uc"
-  ]
- },
- "appstore:702a6db53b0943b3": {
-  "relevant": false,
-  "category": "cleaning",
+  "need_segment": "none",
   "journey_stage": "general",
   "repeat_signal": "none",
   "provider_used": "none",
   "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "didnt_think_of_uc",
-   "price_perception"
-  ]
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
  },
- "playstore:ecdd9a939bfd3e09": {
+ "reddit:0adf64b0b9baf722": {
   "relevant": true,
-  "category": "cleaning",
-  "journey_stage": "booking",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "didnt_think_of_uc",
-   "price_perception"
-  ]
- },
- "playstore:fa2b5dae0db76887": {
-  "relevant": false,
-  "category": "none",
-  "journey_stage": "general",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "app_or_support_issue"
-  ]
- },
- "playstore:1b19b0c9fc1eb7af": {
-  "relevant": false,
-  "category": "appliance_repair",
-  "journey_stage": "booking",
-  "repeat_signal": "none",
-  "provider_used": "local_handyman",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
- },
- "playstore:bca86b6032e12c31": {
-  "relevant": true,
-  "category": "electrical",
-  "journey_stage": "booking",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
- },
- "playstore:3a2a12a99737efda": {
-  "relevant": true,
-  "category": "painting",
-  "journey_stage": "service_day",
-  "repeat_signal": "none",
-  "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
- },
- "playstore:e1b3f4c9b662f556": {
-  "relevant": false,
   "category": "water_purifier",
-  "journey_stage": "post_service",
+  "need_segment": "planned_maintenance",
+  "journey_stage": "choosing_provider",
   "repeat_signal": "none",
   "provider_used": "none",
   "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "didnt_think_of_uc",
-   "price_perception"
-  ]
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
  },
- "playstore:8857f05f8a821ef6": {
+ "reddit:5f804d26de895236": {
+  "relevant": true,
+  "category": "pest_control",
+  "need_segment": "planned_maintenance",
+  "journey_stage": "choosing_provider",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "both",
+  "knew_who_to_call": "yes",
+  "reason_codes": []
+ },
+ "youtube:11a50cce951a592d": {
   "relevant": false,
   "category": "none",
+  "need_segment": "none",
   "journey_stage": "general",
   "repeat_signal": "none",
   "provider_used": "none",
   "problem_framing": "none",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
  },
- "playstore:79aee2bc714da5ec": {
+ "youtube:b41367de7eb944ca": {
   "relevant": true,
-  "category": "electrical",
-  "journey_stage": "service_day",
+  "category": "waterproofing",
+  "need_segment": "reactive_repairs",
+  "journey_stage": "need_trigger",
   "repeat_signal": "none",
   "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
+  "problem_framing": "symptom",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
-   "didnt_think_of_uc",
-   "price_perception"
+   "other"
   ]
  },
- "playstore:7dcea6a777e153db": {
+ "youtube:3da32510b77ad9b5": {
   "relevant": true,
-  "category": "electrical",
-  "journey_stage": "service_day",
+  "category": "home_cleaning_regular",
+  "need_segment": "routine_care",
+  "journey_stage": "general",
   "repeat_signal": "none",
   "provider_used": "none",
-  "problem_framing": "service",
-  "knew_who_to_call": "no",
-  "reason_codes": [
-   "price_perception"
-  ]
- },
- "playstore:4fe424b299e33430": {
-  "relevant": true,
-  "category": "salon_spa",
-  "journey_stage": "post_service",
-  "repeat_signal": "none",
-  "provider_used": "uc",
   "problem_framing": "none",
-  "knew_who_to_call": "yes",
+  "knew_who_to_call": "unclear",
   "reason_codes": [
-   "good_experience"
+   "other"
+  ]
+ },
+ "youtube:e6bd9daf68fa4330": {
+  "relevant": false,
+  "category": "none",
+  "need_segment": "none",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": []
+ },
+ "youtube:b8ccb375f154030b": {
+  "relevant": true,
+  "category": "ac_repair",
+  "need_segment": "reactive_repairs",
+  "journey_stage": "general",
+  "repeat_signal": "none",
+  "provider_used": "none",
+  "problem_framing": "none",
+  "knew_who_to_call": "unclear",
+  "reason_codes": [
+   "quality_issue"
   ]
  }
 }

@@ -1,0 +1,8 @@
+{
+ "1": {"name": "Expect follow-through until the fix holds", "description": "After the job, people expect the company to act on complaints, honour warranty revisits or refund until the problem is actually fixed and stays fixed.", "step": "UC considered"},
+ "0": {"name": "Reachable human support and local availability", "description": "People want a human they can reach when something goes wrong, and want services (including urgent help) available in their area.", "step": "Booking fulfilled"},
+ "2": {"name": "A specific repair or service done right", "description": "People name a particular repair or service they still need done correctly, from correct diagnosis to finding an honest, available technician.", "step": "Need arises"},
+ "5": {"name": "Refunds and backup when bookings fail", "description": "When a booking is cancelled or incomplete, people want their money back automatically or a replacement professional, and clearer choice before booking.", "step": "Booking fulfilled"},
+ "4": {"name": "Cleaning scoped and done as booked", "description": "People want cleaning done fully as booked and want to book smaller scopes such as a single bathroom or just the kitchen.", "step": "UC chosen"},
+ "3": {"name": "Water purifier that works and gets installed", "description": "Buyers of a water purifier want it installed on time, repaired or replaced when faulty, and complaints about it handled.", "step": "Booking fulfilled"}
+}

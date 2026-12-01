@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 import requests
 
-from .common import DOCS, MANUAL, anon, get_secret, item_id
+from .common import DOCS, MANUAL, RAW, anon, get_secret, item_id, read_jsonl
 
 CITY_SUBS = {
     "bangalore": "Bengaluru", "mumbai": "Mumbai", "delhi": "Delhi", "pune": "Pune",
@@ -71,99 +71,121 @@ def collect_appstore(cfg: dict, log=print) -> list[dict]:
     if not cfg.get("app_id"):
         log("  app store skipped: set sources.appstore.app_id in config.yaml")
         return []
-    out = []
-    for page in range(1, cfg["pages"] + 1):
-        url = (f"https://itunes.apple.com/{cfg['country']}/rss/customerreviews/page={page}"
-               f"/id={cfg['app_id']}/sortby=mostrecent/json")
-        resp = requests.get(url, timeout=20)
-        if resp.status_code != 200:
-            break
-        entries = resp.json().get("feed", {}).get("entry", [])
-        if isinstance(entries, dict):
-            entries = [entries]
-        reviews = [e for e in entries if "im:rating" in e]
-        if not reviews:
-            break
-        for e in reviews:
-            out.append(_item(
-                "appstore", "app_review", e["id"]["label"], e.get("content", {}).get("label"),
-                title=e.get("title", {}).get("label", ""), rating=int(e["im:rating"]["label"]),
-                date=e.get("updated", {}).get("label", ""), author=e.get("author", {}).get("name", {}).get("label"),
-                url=f"https://apps.apple.com/{cfg['country']}/app/id{cfg['app_id']}", uc_specific=True,
-            ))
-        time.sleep(1)
-    log(f"  app store: {len(out)}")
+    # Apple serves a different set of empty pages on each run, so sweep all pages a few times,
+    # keep every page that comes back, and add to what earlier runs saved (deduplicated by id).
+    prev = RAW / "appstore.jsonl"
+    out = read_jsonl(prev) if prev.exists() else []
+    seen, done = {r["id"] for r in out}, set()
+    for _ in range(cfg.get("passes", 3)):
+        for page in range(1, cfg["pages"] + 1):
+            if page in done:
+                continue
+            got = _appstore_page(cfg, page)
+            if got:
+                done.add(page)
+            for item in got:
+                if item["id"] not in seen:
+                    seen.add(item["id"])
+                    out.append(item)
+            time.sleep(1)
+    missing = sorted(set(range(1, cfg["pages"] + 1)) - done)
+    log(f"  app store: {len(out)} (pages never returned: {missing or 'none'})")
     return out
 
 
+def _appstore_page(cfg: dict, page: int) -> list[dict]:
+    """One page of Apple's public review feed (the sortby URL variant always comes back empty)."""
+    url = (f"https://itunes.apple.com/{cfg['country']}/rss/customerreviews/page={page}"
+           f"/id={cfg['app_id']}/json")
+    reviews = []
+    for _ in range(3):
+        resp = requests.get(url, timeout=20)
+        if resp.status_code == 200:
+            entries = resp.json().get("feed", {}).get("entry", [])
+            if isinstance(entries, dict):
+                entries = [entries]
+            reviews = [e for e in entries if "im:rating" in e]
+        if reviews:
+            break
+        time.sleep(2)
+    return [_item(
+        "appstore", "app_review", e["id"]["label"], e.get("content", {}).get("label"),
+        title=e.get("title", {}).get("label", ""), rating=int(e["im:rating"]["label"]),
+        date=e.get("updated", {}).get("label", ""), author=e.get("author", {}).get("name", {}).get("label"),
+        url=f"https://apps.apple.com/{cfg['country']}/app/id{cfg['app_id']}", uc_specific=True,
+    ) for e in reviews]
+
+
 # ---------------------------------------------------------------- Reddit
-def _reddit_get(url: str, ua: str, params: dict | None = None):
-    """Public PullPush mirror: reddit.com JSON blocks this host (403/429)."""
-    resp = requests.get("https://api.pullpush.io/reddit/search/" + url, params=params, timeout=30)
-    if resp.status_code == 429:
-        time.sleep(30)
-        resp = requests.get("https://api.pullpush.io/reddit/search/" + url, params=params, timeout=30)
-    resp.raise_for_status()
-    return resp.json().get("data", [])
+# Anonymous reddit.com JSON returns 403 from this machine and new API apps can't be created on the
+# account, so we read Reddit's public archive (PullPush). It is slow and flaky: long timeout, 4 tries.
+def _pullpush(kind: str, params: dict) -> list[dict]:
+    """PullPush allows only a few requests a minute: back off hard on 429 (too many requests)."""
+    for attempt in range(4):
+        try:
+            resp = requests.get(f"https://api.pullpush.io/reddit/search/{kind}/", params=params, timeout=90)
+            if resp.status_code == 200:
+                return resp.json().get("data", [])
+            wait = 90 * (attempt + 1) if resp.status_code == 429 else 15 * (attempt + 1)
+        except (requests.RequestException, ValueError):
+            wait = 15 * (attempt + 1)
+        time.sleep(wait)
+    raise RuntimeError(f"pullpush {kind} failed 4 times")
 
 
-def _walk_comments(children, post, sub, out, depth=0):
-    for c in children:
-        if c.get("kind") != "t1":
-            continue
-        d = c["data"]
-        body = d.get("body", "")
-        if body and body not in ("[deleted]", "[removed]"):
-            out.append(_item(
-                "reddit", "forum_comment", d["id"], body,
-                date=datetime.fromtimestamp(d.get("created_utc", 0), tz=timezone.utc).isoformat(),
-                author=d.get("author"), city=CITY_SUBS.get(sub.lower(), ""),
-                url="https://www.reddit.com" + d.get("permalink", ""),
-                context=f"r/{sub} | reply to: {post.get('title', '')[:140]}",
-            ))
-        replies = d.get("replies")
-        if isinstance(replies, dict) and depth < 3:
-            _walk_comments(replies["data"]["children"], post, sub, out, depth + 1)
+def _utc(ts) -> str:
+    return datetime.fromtimestamp(float(ts or 0), tz=timezone.utc).isoformat()
 
 
-def collect_reddit(cfg: dict, log=print) -> list[dict]:
-    ua, out, seen = cfg["user_agent"], [], set()
+def collect_reddit(cfg: dict, log=print, checkpoint=None) -> list[dict]:
+    # Resume: keep what an earlier (interrupted) run saved and skip subreddits it finished.
+    partial = RAW / "reddit.partial.jsonl"
+    out = read_jsonl(partial) if partial.exists() else []
+    seen = {r["id"] for r in out}  # hashed ids, see item_id()
+    # A subreddit appears in the partial file only after it finished (checkpoint runs per subreddit).
+    finished = {r["context"].split(" |")[0][2:] for r in out}
+    pause = cfg["seconds_between_requests"]
     for sub in cfg["subreddits"]:
+        if sub in finished:
+            log(f"  reddit r/{sub}: already collected, skipping")
+            continue
         for q in cfg["queries"]:
             try:
-                posts = _reddit_get("submission/", ua,
-                                    {"q": q, "subreddit": sub, "size": cfg["posts_per_query"], "sort": "desc"})
-            except Exception as e:  # missing or private subreddit, rate limit, etc.
+                posts = _pullpush("submission", {"q": q, "subreddit": sub, "size": cfg["posts_per_query"]})
+            except Exception as e:
                 log(f"  reddit r/{sub} '{q}': skipped ({e})")
                 continue
+            posts.sort(key=lambda p: p.get("num_comments", 0), reverse=True)
             for rank, p in enumerate(posts):
-                if p["id"] in seen:
+                if item_id("reddit", p["id"]) in seen:
                     continue
-                seen.add(p["id"])
+                seen.add(item_id("reddit", p["id"]))
+                body = p.get("selftext", "")
                 out.append(_item(
-                    "reddit", "forum_post", p["id"], p.get("selftext", ""), title=p.get("title", ""),
-                    date=datetime.fromtimestamp(p.get("created_utc", 0), tz=timezone.utc).isoformat(),
-                    author=p.get("author"), city=CITY_SUBS.get(sub.lower(), ""),
+                    "reddit", "forum_post", p["id"], "" if body in ("[deleted]", "[removed]") else body,
+                    title=p.get("title", ""), date=_utc(p.get("created_utc")), author=p.get("author"),
+                    city=CITY_SUBS.get(sub.lower(), ""),
                     url="https://www.reddit.com" + p.get("permalink", ""), context=f"r/{sub} | search: {q}",
                 ))
                 if rank < cfg["comments_for_top_posts"] and p.get("num_comments", 0) > 0:
                     try:
-                        comments = _reddit_get("comment/", ua, {
-                            "link_id": p.get("name") or "t3_" + p["id"], "size": 200,
-                        })
-                        for c in comments:
-                            out.append(_item(
-                                "reddit", "forum_comment", c["id"], c.get("body", ""),
-                                date=datetime.fromtimestamp(c.get("created_utc", 0), tz=timezone.utc).isoformat(),
-                                author=c.get("author"), city=CITY_SUBS.get(sub.lower(), ""),
-                                url="https://www.reddit.com" + c.get("permalink", ""),
-                                context=f"r/{sub} | reply to: {p.get('title', '')[:140]}",
-                            ))
+                        for c in _pullpush("comment", {"link_id": p["id"], "size": 200}):
+                            body = c.get("body", "")
+                            if body and body not in ("[deleted]", "[removed]") and item_id("reddit", c["id"]) not in seen:
+                                seen.add(item_id("reddit", c["id"]))
+                                out.append(_item(
+                                    "reddit", "forum_comment", c["id"], body, date=_utc(c.get("created_utc")),
+                                    author=c.get("author"), city=CITY_SUBS.get(sub.lower(), ""),
+                                    url="https://www.reddit.com" + (c.get("permalink") or p.get("permalink", "")),
+                                    context=f"r/{sub} | reply to: {p.get('title', '')[:140]}",
+                                ))
                     except Exception as e:
                         log(f"  reddit comments {p['id']}: skipped ({e})")
-                    time.sleep(cfg["seconds_between_requests"])
-            time.sleep(cfg["seconds_between_requests"])
+                    time.sleep(pause)
+            time.sleep(pause)
         log(f"  reddit r/{sub}: running total {len(out)}")
+        if checkpoint:
+            checkpoint(out)  # partial save after every subreddit, so a crash never loses hours
     return out
 
 

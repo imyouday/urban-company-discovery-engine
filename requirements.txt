@@ -1,4 +1,3 @@
-# Runtime dependencies for the dashboard. The pipeline needs more; see requirements-pipeline.txt.
 streamlit>=1.50
 pandas>=2.2
 numpy>=1.26

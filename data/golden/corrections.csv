@@ -1,4 +1,4 @@
 date,item_or_theme,ai_output,your_correction,why
-2026-12-01,"appstore:88ad9b69819722d7 · category","appliance_repair","salon_spa","The review is about a beautician's cancellation charge; no appliance was involved."
-2026-12-01,"appstore:702a6db53b0943b3 · relevant","false (title 'Instant help' tripped the InstaHelp keyword rule)","true","The body is about UC bookings left unfulfilled and cancelled at the last minute; the keyword rule threw away usable evidence."
-2026-12-01,"playstore:79aee2bc714da5ec · reason_codes","didnt_think_of_uc;price_perception","good_experience;app_or_support_issue","The text praises the trained workers and blames support; it says nothing about price and nothing about not thinking of UC."
+2026-12-01,"youtube:94ece7d11e9ce195 · reason_codes","price_perception","price_perception;wants_same_pro_direct","Customer asks for the technician's number to skip the app; going around UC to the same pro is a direct leak in the repeat metric and had no code"
+2026-12-01,"playstore:e8631d853ea416e7 · relevant","true (about UC)","false","Written about professionals' working conditions, not a customer's experience; added rule: posts by/about pros as workers are not relevant"
+2026-12-01,"youtube:9d3c33793c244ec1 · category","other (segment none)","waterproofing (reactive_repairs)","Wall seepage is a reactive repair; with no category it fell out of every segment"

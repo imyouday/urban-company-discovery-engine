@@ -225,3 +225,6 @@ __marimo__/
 # ---- this project ----
 # raw collection output stays out of the repo; the processed files the dashboard needs are committed
 data/raw/
+
+# UC filings (public PDFs, 50 MB): download links in data/docs/README.md
+data/docs/*.pdf

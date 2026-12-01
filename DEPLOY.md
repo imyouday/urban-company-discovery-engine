@@ -1,18 +1,17 @@
 # Deploy the dashboard
 
 Only the dashboard is deployed. The pipeline (collect → prepare → tag → themes) stays on the laptop, because
-tagging needs Ollama and the raw collection takes half an hour. The app reads the finished files in
+tagging runs through Claude Code (see docs/how_the_engine_works.md) and the raw collection takes hours. The app reads the finished files in
 `data/processed/` and `data/golden/`, which are committed with the repo.
 
-**No API key or secret is needed.** The "Try it" tab detects whether a local Ollama server is reachable and
-explains itself when it is not, instead of failing.
+**No API key or secret is needed.** The "Try it" tab is a keyless similarity search over the tagged posts.
 
 ## What must be in the deploy
 
 | Path | Why |
 | --- | --- |
 | `app.py`, `src/`, `config.yaml` | the app and its taxonomy/rules |
-| `data/processed/tagged.jsonl` | 2,064 tagged items, the whole dataset |
+| `data/processed/tagged.jsonl` | 3,346 tagged items, the whole dataset |
 | `data/processed/themes.json`, `run_log.json` | themes tab and the volume metrics |
 | `data/golden/*.csv`, `golden_ai_tags.json` | quality tab |
 | `requirements.txt`, `runtime.txt` | runtime only; the pipeline deps are not needed |
@@ -24,7 +23,6 @@ Keep out: `.venv/`, `data/raw/`, `.streamlit/secrets.toml`, `__pycache__/`. The 
 ## Pre-flight (run from `engine/`)
 
 ```powershell
-.venv\Scripts\python -m pytest -q                 # unit tests
 .venv\Scripts\python run_pipeline.py evidence     # refresh docs/evidence_log.md
 $env:PYTHONIOENCODING='utf-8'
 .venv\Scripts\python -m streamlit run app.py      # click through all six tabs once

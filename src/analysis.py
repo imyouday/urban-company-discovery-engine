@@ -17,8 +17,6 @@ def load_tagged() -> pd.DataFrame:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
     df["reason_codes"] = df["reason_codes"].apply(lambda v: v if isinstance(v, list) else [])
-    if "later_need" not in df.columns:
-        df["later_need"] = False
     return df
 
 
@@ -43,7 +41,7 @@ def add_weights(df: pd.DataFrame) -> pd.DataFrame:
 
 def bias_panel(df: pd.DataFrame) -> dict:
     rel = df[df["relevant"]]
-    need_moments = rel[rel["journey_stage"].eq("need") | rel["later_need"]]
+    need_moments = rel[rel["journey_stage"].isin(["need_trigger", "choosing_provider", "next_need"])]
     no_uc = need_moments[~need_moments["mentions_uc"]]
     quiet_leavers = rel[rel["repeat_signal"].isin(LEFT) & rel["valence"].ne("negative")]
     return {
@@ -62,8 +60,6 @@ def _predicate(token: str, r: pd.Series) -> bool:
         return r["provider_used"] not in ("uc", "none")
     if token == "provider_informal":
         return r["provider_used"] in INFORMAL
-    if token == "later_need":
-        return bool(r.get("later_need"))
     if token == "expectation_present":
         return bool(r.get("post_service_expectation"))
     key, _, val = token.partition(":")
@@ -115,9 +111,9 @@ def score_opportunities(df: pd.DataFrame) -> pd.DataFrame:
         m = rel[rel[col]]
         reach_all = (m["weight"].sum() / rel["weight"].sum()) if len(rel) else 0
         reach_nonneg = (nonneg.loc[nonneg[col], "weight"].sum() / nonneg["weight"].sum()) if len(nonneg) else 0
-        signal = m[m["repeat_signal"].ne("none") | m["later_need"]]
+        signal = m[m["repeat_signal"].ne("none") | m["journey_stage"].eq("next_need")]
         left = signal["repeat_signal"].isin(LEFT) | (
-            signal["later_need"] & ~signal["provider_used"].isin(["uc", "none"]))
+            signal["journey_stage"].eq("next_need") & ~signal["provider_used"].isin(["uc", "none"]))
         return_link = (left.sum() + 1) / (len(signal) + 2)
         n_sources = m["source"].nunique()
         confidence = min(1.0, n_sources / 3) * (m["confidence"].mean() if len(m) else 0)
@@ -153,3 +149,43 @@ def returners_vs_leavers(df: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame()
     reasons = rel.explode("reason_codes").dropna(subset=["reason_codes"]).reset_index(drop=True)
     return (pd.crosstab(reasons["reason_codes"], reasons["group"], normalize="columns") * 100).round(1)
+
+
+SEGMENTS = ["routine_care", "planned_maintenance", "reactive_repairs", "one_off"]
+
+
+def score_by_segment(df: pd.DataFrame) -> pd.DataFrame:
+    """Opportunity scores computed separately inside each of the 4 need segments (the decided segmentation).
+    Posts with no service named (need_segment 'none') are left out. Read with n: small segments are noisy."""
+    rows = []
+    for seg in SEGMENTS:
+        sub = df[df["need_segment"].eq(seg)]
+        if sub["relevant"].sum() == 0:
+            continue
+        sc = score_opportunities(sub).set_index("area")["score"]
+        sc.name = f"{seg} (n={int(sub['relevant'].sum())})"
+        rows.append(sc)
+    return pd.concat(rows, axis=1).fillna(0) if rows else pd.DataFrame()
+
+
+# ------------------------------------------------------------------ keyless "try it"
+_index = None
+
+
+def similar_posts(text: str, df: pd.DataFrame, k: int = 5) -> pd.DataFrame:
+    """The k most similar tagged posts by character n-gram overlap (TF-IDF). No model and no key: it shows how the
+    engine tagged the closest real posts. Character n-grams cope with typos and Hinglish spellings."""
+    global _index
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import linear_kernel
+    rel = df[df["relevant"]].reset_index(drop=True)
+    docs = (rel["title"].fillna("") + " " + rel["text"].fillna("")).tolist()
+    if _index is None or _index[0] != len(docs):
+        vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, sublinear_tf=True)
+        _index = (len(docs), vec, vec.fit_transform(docs))
+    _, vec, mat = _index
+    sims = linear_kernel(vec.transform([text]), mat).ravel()
+    top = sims.argsort()[::-1][:k]
+    out = rel.iloc[top].copy()
+    out["similarity"] = sims[top].round(2)
+    return out
