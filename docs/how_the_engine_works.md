@@ -27,12 +27,12 @@ customer-side product could change.
 |---|---|---|
 | Google Play reviews of the UC app | 2,000 | 400 per star rating (1 to 5), so every rating is represented |
 | Apple App Store reviews (India) | 450 | Apple's public review feed, merged over several runs because the feed is flaky |
-| Reddit, r/bangalore | 1,256 | Posts and comments from searches like "plumber recommendation" and "urban company", via the PullPush archive |
+| Reddit, 9 city communities | 8,135 | Mumbai, Bengaluru, Delhi, Chennai, Pune, Hyderabad, Gurgaon, Kolkata, Noida: posts and comments from searches like "plumber", "electrician", "maid" and "urban company", via the PullPush archive |
 | YouTube comments | 1,949 | Comments on UC review videos **and** on home-problem videos that never mention UC ("AC not cooling what to do", "wall seepage solution") |
 | UC's own documents | 493 passages | 3 shareholder letters and 2 earnings-call transcripts from NSE/BSE |
 
-Raw posts (excluding the company documents): **5,655**. After removing duplicates: **4,813**. After the
-relevance filter: **3,346**.
+Raw posts (excluding the company documents): **12,534**. After removing duplicates: **11,114**. After the
+relevance filter: **5,606**.
 
 The relevance filter keeps a post if its own words mention a home service or UC, or if it has 8+ words and
 sits under a video or search that matched. A video about UC's IPO was dropped (investors, not customers).
@@ -54,24 +54,26 @@ sits under a video or search that matched. A video about UC's IPO was dropped (i
      - one-off = painting, installation
      - none = InstaHelp (excluded from the metric), other, or no service named;
   3. checks the **evidence quote is word-for-word** in the post. If not, the quote is deleted.
-- **Result:** 3,346 posts tagged, **2,524 relevant**, and all 2,524 quotes passed the verbatim check.
+- **Result:** 5,606 posts tagged, **3,629 relevant**, and all 3,629 quotes passed the verbatim check.
 
 ### 3. Themes: finding what we didn't think to ask
-Every "unmet need" and "what they expected after the job" phrase (579 phrases) is turned into a vector with a
+Every "unmet need" and "what they expected after the job" phrase (906 phrases) is turned into a vector with a
 small local model (`all-MiniLM-L6-v2`). K-means then tries 5 to 12 groups and keeps the number that separates
-best (6). Claude only **names** each group, from its most central phrases; it does not merge, split or move
-anything. A theme counts as a **pattern only if it appears in 2+ independent sources**. All 6 do.
+best (8). Claude only **names** each group, from its most central phrases; it does not merge, split or move
+anything. A theme counts as a **pattern only if it appears in 2+ independent sources**. All 8 do.
 
 | Theme | Phrases | Sources |
 |---|---|---|
-| Expect follow-through until the fix holds | 152 | 4 |
-| Reachable human support and local availability | 141 | 4 |
-| A specific repair or service done right | 139 | 4 |
-| Refunds and backup when bookings fail | 72 | 4 |
-| Cleaning scoped and done as booked | 49 | 3 |
+| Expect follow-through until the fix holds | 226 | 4 |
+| Reachable support and service in their area | 171 | 4 |
+| A repair diagnosed and fixed properly | 156 | 4 |
+| A trustworthy pro for small, everyday jobs | 127 | 3 |
+| Refunds and backup when bookings fail | 82 | 4 |
+| Cleaning scoped and done as booked | 74 | 3 |
+| Pest control that lasts | 44 | 3 |
 | Water purifier that works and gets installed | 26 | 4 |
 
-The separation score (silhouette) is 0.12, which is low: these are rough groupings with fuzzy edges.
+The separation score (silhouette) is 0.11, which is low: these are rough groupings with fuzzy edges.
 
 Company claims: 31 sentences from UC's documents that mention repeat use, retention, frequency or cohorts.
 They are cut straight from the text, so they are verbatim by construction. Example: "Share of retained
@@ -95,7 +97,7 @@ n=414, reactive repairs n=358, one-off n=45. Small segments (one-off) are noisy.
 
 ## The two biases and what the engine does about them
 
-**Bias 1: public posts are mostly complaints.** Of relevant posts, 1,506 are negative, 527 neutral and 491
+**Bias 1: public posts are mostly complaints.** Of relevant posts, 1,958 are negative, 1,103 neutral and 568
 positive.
 - Play Store is pulled evenly per star, then reweighted to the app's public rating histogram (86.27% five-star),
   so 1-star reviews count only as often as they really occur.
@@ -105,7 +107,7 @@ positive.
 
 **Bias 2: people who quietly stop using UC don't write reviews.** The engine stands in for them with **need
 moments that don't mention UC at all**: Reddit and YouTube posts where someone has a home problem and is
-deciding what to do. 433 relevant posts never mention UC (249 YouTube, 184 Reddit). Of 379 need moments, 222
+deciding what to do. 1,187 relevant posts never mention UC (938 Reddit, 249 YouTube). Of 1,056 need moments, 689
 don't involve UC; where a provider is named, it's most often DIY (32) or a local handyman (8).
 
 ## Where humans corrected the AI
@@ -123,20 +125,19 @@ don't involve UC; where a provider is named, it's most often DIY (32) or a local
    Quality tab once labelled.
 
 ## Limitations (read before quoting a number)
-- **Reddit is Bengaluru only** (r/bangalore), and the archive ends 11 Oct 2026. PullPush refused requests for
-  other cities (429 "too many requests"). Bengaluru Reddit skews to young, tech-working renters.
+- **Reddit covers 9 city communities** via the PullPush archive. The archive refused a few Noida searches
+  (429 "too many requests"), so Noida is thinner. Reddit skews to younger, urban, tech-working renters.
 - **App Store is not reweighted:** only Play Store has a public star histogram in the config, so App Store
   reviews keep weight 1 (their negativity is handled only by the non-negative view).
 - **Trustpilot and complaint sites skipped:** their terms forbid scraping.
-- **"Knew who to call" is mostly unclear:** of 620 relevant Reddit/YouTube posts, 514 don't say; 60 no, 46 yes.
+- **"Knew who to call" is mostly unclear:** of 1,725 relevant Reddit/YouTube posts, 1,043 don't say; 112 no, 570 yes.
 - **Some YouTube searches pulled career videos** ("Is being an electrician worth it", plumber job interviews).
   These were correctly tagged not relevant, but they show the non-UC YouTube data is thinner than its raw count.
-- **Themes overlap** (silhouette 0.12).
-- **Top area is scored at half influence.** *After the job: support, fixes and follow-through unmet* (133 posts,
-  score 0.63) is mostly people expecting warranty revisits, refunds or complaint follow-up. The metric excludes
-  warranty and refunded bookings and the brief rules out changing operations, so it scores at influence 0.5: only
-  the customer-side part (knowing what happens next, how to get help) counts. Next is *Unsure what the problem is
-  or who fixes it* (0.34 overall, and the top area inside reactive repairs at 1.9).
+- **Themes overlap** (silhouette 0.11).
+- **Ranking changed when 8 cities were added.** With Bengaluru-only Reddit, *after-job follow-through* ranked
+  first. With 9 cities, *informal network comes first* (201 posts, mostly local handymen; score 1.34) ranks first and
+  follow-through second (193 posts, 0.61; scored at half influence because warranty and refund handling is
+  operations and excluded from the metric). Local handymen dominate in Kolkata, Pune and Chennai.
 - **Bug fixed 1 Dec:** posts with no stated expectation were counted as having one, which had doubled the top
   area to 263 posts. Fixed in `analysis._predicate`.
 - **Public text is not the customer base.** The engine shows what people say and how often across sources, not

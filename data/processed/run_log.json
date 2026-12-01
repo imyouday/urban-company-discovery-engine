@@ -5,16 +5,16 @@
     "youtube": 1949,
     "manual": 0,
     "company_docs": 493,
-    "reddit": 1256
+    "reddit": 8135
   },
   "prepare": {
-    "raw_total": 5655,
-    "after_dedup": 4813,
-    "after_relevance_filter": 3346
+    "raw_total": 12534,
+    "after_dedup": 11114,
+    "after_relevance_filter": 5606
   },
   "tagging": {
-    "tagged_total": 3346,
-    "relevant": 2524,
+    "tagged_total": 5606,
+    "relevant": 3629,
     "quotes_verified_pct": 100.0,
     "model": "claude-opus-5-5 via Claude Code (Pro plan), validated by tagging._clean"
   },

@@ -378,21 +378,37 @@ elif view == "The 8 questions":
                 row = seg.loc[need]
                 tops = row[[c for c in addr_ids if c in row.index]].sort_values(ascending=False).head(3)
                 items = "".join(f"<div class='rk' style='grid-template-columns:1fr 80px'><div class='l'>"
-                                f"{esc(SHORT[k])}</div><div class='v'>{round(v * row['n'] / 100):.0f} posts</div>"
+                                f"{esc(SHORT[k])}</div><div class='v'>{round(v * row['n'] / 100):.0f} "
+                                f"post{'s' if round(v * row['n'] / 100) != 1 else ''}</div>"
                                 f"</div>" for k, v in tops.items())
                 col.markdown(f"<div class='card'><div class='k'>{lab(need)} · {int(row['n'])} posts</div>"
                              f"{items}</div>", unsafe_allow_html=True)
             st.write("")
         st.markdown("<div class='n'>Posts in that type of need showing each problem. InstaHelp is left out "
                     "(not part of the metric).</div>", unsafe_allow_html=True)
-        city = rel_all["city"].replace({"Bengaluru": "Bangalore"})
-        nc = city[city.ne("")]
+        st.markdown("### By city: who people turn to")
+        rd = rel_all[rel_all["source"].eq("reddit")].copy()
+        rd["sub"] = rd["context"].str.split(" \|").str[0].str[2:].str.capitalize()
+        named = rd[rd["provider_used"].ne("none")]
+        g = named.groupby("sub")["provider_used"]
+        tab = pd.DataFrame({"n": g.size(), "hm": g.apply(lambda s: (s == "local_handyman").sum()),
+                            "diy": g.apply(lambda s: (s == "diy").sum()), "uc": g.apply(lambda s: (s == "uc").sum())})
+        tab = tab[tab["n"] >= 15].assign(share=lambda x: x["hm"] / x["n"]).sort_values("share", ascending=False)
+        st.markdown(f"<div class='n' style='margin-top:-.4rem'>Reddit city communities, posts that name who did the "
+                    f"job. Bar = local handyman.</div>", unsafe_allow_html=True)
+        mx = tab["share"].max() if len(tab) else 1
+        st.markdown("".join(
+            f"<div class='rk' style='grid-template-columns:120px 1fr 330px'><div class='l'>{esc(c)}</div>"
+            f"<div class='b'><span style='width:{100 * r['share'] / mx:.0f}%;background:{INK}'></span></div>"
+            f"<div class='v'>handyman {int(r['hm'])} · did it themselves {int(r['diy'])} · UC {int(r['uc'])} "
+            f"<span style='color:#aaa'>of {int(r['n'])}</span></div></div>" for c, r in tab.iterrows()),
+            unsafe_allow_html=True)
+        st.write("")
         st.markdown(
-            f"<div class='note'><b>City, household and how they found UC.</b> Public posts rarely say these: a city "
-            f"is named in {len(nc)} of {len(rel_all):,} posts, household type in "
-            f"{int(rel_all['household_cue'].ne('unknown').sum())}, how they found UC in "
+            f"<div class='note'><b>Household and how they found UC.</b> Public posts rarely say these: household type "
+            f"in {int(rel_all['household_cue'].ne('unknown').sum())} of {len(rel_all):,} posts, how they found UC in "
             f"{int(rel_all['acquisition_cue'].ne('unknown').sum())}. Too few to compare fairly, so these cuts come "
-            f"from the survey and interviews rather than from this data.</div>", unsafe_allow_html=True)
+            f"from the survey and interviews.</div>", unsafe_allow_html=True)
 
     elif qv == QS[7]:
         st.markdown("## What unmet needs come up again and again?")
@@ -515,7 +531,8 @@ elif view == "Method":
     st.markdown("### Limits")
     st.markdown("- Public posts show what people say and how often, not the share of all UC customers who feel it. "
                 "The survey and interviews size it.\n"
-                "- City, household and how people found UC are rarely stated, so they aren't compared here.\n"
+                "- City is compared on Reddit only (9 city communities). Household type and how people found UC are "
+                "rarely stated, so they aren't compared.\n"
                 "- App Store reviews aren't reweighted; only the Play Store rating mix is public.\n"
                 "- Need groups overlap; read them as broad patterns, not sharp categories.")
     claims = load_company_claims()

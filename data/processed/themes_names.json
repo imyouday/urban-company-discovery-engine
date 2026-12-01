@@ -1,8 +1,10 @@
 {
- "1": {"name": "Expect follow-through until the fix holds", "description": "After the job, people expect the company to act on complaints, honour warranty revisits or refund until the problem is actually fixed and stays fixed.", "step": "UC considered"},
- "0": {"name": "Reachable human support and local availability", "description": "People want a human they can reach when something goes wrong, and want services (including urgent help) available in their area.", "step": "Booking fulfilled"},
- "2": {"name": "A specific repair or service done right", "description": "People name a particular repair or service they still need done correctly, from correct diagnosis to finding an honest, available technician.", "step": "Need arises"},
- "5": {"name": "Refunds and backup when bookings fail", "description": "When a booking is cancelled or incomplete, people want their money back automatically or a replacement professional, and clearer choice before booking.", "step": "Booking fulfilled"},
- "4": {"name": "Cleaning scoped and done as booked", "description": "People want cleaning done fully as booked and want to book smaller scopes such as a single bathroom or just the kitchen.", "step": "UC chosen"},
- "3": {"name": "Water purifier that works and gets installed", "description": "Buyers of a water purifier want it installed on time, repaired or replaced when faulty, and complaints about it handled.", "step": "Booking fulfilled"}
+ "0": {"name": "Expect follow-through until the fix holds", "description": "After the job, people expect complaints acted on, warranty revisits honoured, and repairs that last, or their money back.", "step": "UC considered"},
+ "1": {"name": "Reachable support and service in their area", "description": "People want a human they can reach, help in an emergency, and the service actually available where they live.", "step": "Booking fulfilled"},
+ "7": {"name": "A repair diagnosed and fixed properly", "description": "People need a repair done right the first time: correct diagnosis, no needless parts, and a fix that lasts.", "step": "Need arises"},
+ "6": {"name": "A trustworthy pro for small, everyday jobs", "description": "People look for a reliable carpenter, handyman or maid who will take small or urgent jobs, in one place.", "step": "UC chosen"},
+ "2": {"name": "Refunds and backup when bookings fail", "description": "When a booking is cancelled or incomplete, people want their money back or a replacement, and clearer choice before booking.", "step": "Booking fulfilled"},
+ "3": {"name": "Cleaning scoped and done as booked", "description": "People want deep cleaning done thoroughly as booked, and the option to book a single room, kitchen or bathroom.", "step": "UC chosen"},
+ "5": {"name": "Pest control that lasts", "description": "People want cockroach and pest treatments that actually last, ideally with a guarantee.", "step": "Need arises"},
+ "4": {"name": "Water purifier that works and gets installed", "description": "Buyers of a water purifier want it installed on time, repaired or replaced when faulty, and complaints handled.", "step": "Booking fulfilled"}
 }

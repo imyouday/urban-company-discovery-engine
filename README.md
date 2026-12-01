@@ -80,10 +80,15 @@ This repo is **Part 1: discovery**. It doesn't propose a solution; it finds and 
     </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
+      <b>Patterns by type of need and by city</b><br/>
+      <sub>Top problem per type of need; who people turn to across 9 cities.</sub><br/><br/>
+      <img src="docs/screenshots/question-7.png" alt="Question 7: by segment and city"/>
+    </td>
+    <td width="50%" valign="top">
       <b>Both biases in public data, handled</b><br/>
       <sub>Complaints are over-represented; people who quietly leave leave no trace.</sub><br/><br/>
-      <img src="docs/screenshots/bias.png" alt="Bias handling" width="100%"/>
+      <img src="docs/screenshots/bias.png" alt="Bias handling"/>
     </td>
   </tr>
 </table>
@@ -110,7 +115,7 @@ flowchart LR
 | Step | What happens | The rule behind it |
 |---|---|---|
 | **1. Gather** | Reviews, community posts, video comments and UC's own filings (table below) | Public sources only. No logged-in pages, no scraping the UC app. Usernames never stored. |
-| **2. Keep what's relevant** | Duplicates and off-topic posts removed: 5,655 → 4,813 → 3,346 posts | Professionals talking about their own jobs, spam and one-word reviews are excluded. |
+| **2. Keep what's relevant** | Duplicates and off-topic posts removed: 12,534 → 11,114 → 5,606 posts | Professionals talking about their own jobs, spam and one-word reviews are excluded. |
 | **3. Read** | Each post gets labels: service, moment in the journey, who did the job, reasons for booking again or not, and a word-for-word quote | The label list was written before reading the data. Labels outside it are rejected; quotes not found exactly in the post are deleted. |
 | **4. Find patterns** | Needs people state in their own words are grouped by similarity of meaning | A group counts as a pattern only if it appears in **2+ independent sources**. AI names groups; it doesn't form them. |
 | **5. Compare opportunities** | Labels map to areas tied to the metric's steps, compared across types of need | Ranked on how often, how strongly linked to not returning, and whether a customer-side product can move it. Price and professional management are shown but not ranked. |
@@ -122,11 +127,11 @@ flowchart LR
 |---|---:|---|
 | Play Store reviews | 2,000 | Pulled evenly across 1 to 5 stars, then weighted back to the real rating mix |
 | App Store reviews (India) | 450 | iOS customers |
-| Reddit city communities | 1,256 | Need moments in people's own words: finding a plumber, an electrician, a cleaner |
+| Reddit city communities | 8,135 | 9 cities (Mumbai, Bengaluru, Delhi, Chennai, Pune, Hyderabad, Gurgaon, Kolkata, Noida): finding a plumber, an electrician, a cleaner, in people's own words |
 | YouTube comments | 1,949 | Under UC videos **and** under home-repair videos that never mention UC |
 | UC shareholder letters & earnings calls | 5 filings | What the company itself says about repeat customers |
 
-Of the 3,346 posts kept, **2,524** are about getting a home service done. Trustpilot and complaint forums were
+Of the 5,606 posts kept, **3,629** are about getting a home service done. Trustpilot and complaint forums were
 skipped: their terms forbid automated collection.
 
 ### Handling the two biases
@@ -150,8 +155,8 @@ skipped: their terms forbid automated collection.
 
 - Public posts show **what people say and how often**, not the share of all UC customers who feel it. The survey
   and interviews size it.
-- City, household type and how people found UC are rarely stated in public posts, so they aren't compared here.
-- Reddit currently covers Bengaluru (r/bangalore); more city communities are being added.
+- City is compared on Reddit only (9 city communities). Household type and how people found UC are rarely stated in
+  public posts, so they aren't compared here.
 - App Store reviews aren't reweighted; only the Play Store rating mix is public.
 
 ---
@@ -165,7 +170,7 @@ $env:YOUTUBE_API_KEY = "your-key"            # optional, for YouTube comments
 
 .venv\Scripts\python run_pipeline.py collect        # or: collect playstore appstore reddit youtube
 .venv\Scripts\python run_pipeline.py prepare
-.venv\Scripts\python run_pipeline.py tag-export 3346 # writes prompt files to data/processed/cc_batches/
+.venv\Scripts\python run_pipeline.py tag-export 5606 # writes prompt files to data/processed/cc_batches/
 #   answer each prompt file (Claude Code), saving <batch>.response.json next to it
 .venv\Scripts\python run_pipeline.py tag-import     # validates labels and quotes, saves tagged.jsonl
 .venv\Scripts\python run_pipeline.py themes         # groups needs; writes themes_to_name.md

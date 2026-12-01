@@ -115,6 +115,7 @@ def _clean(tag: dict, item: dict) -> dict:
             v = tag.get(field)
             out[field] = v if v in allowed else ("unknown" if "unknown" in allowed else allowed[-1])
     out["need_segment"] = NEED_SEGMENT.get(out["category"], "none")
+    out["city"] = (tag.get("city") or "").strip() or item.get("city", "")  # keep the subreddit's city if none named
     out["relevant"] = bool(tag.get("relevant"))
     out["mentions_uc"] = bool(tag.get("mentions_uc")) or item.get("uc_specific", False)
     quote = (tag.get("evidence_quote") or "").strip().strip('"')
