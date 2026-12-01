@@ -35,10 +35,7 @@ Trustpilot and similar sites are added by hand to `data/manual/`, not scraped.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-pipeline.txt
-copy .streamlit\secrets.toml.example .streamlit\secrets.toml   # then paste your GROQ_API_KEY
-$env:GROQ_API_KEY = "your-key"                                  # only for the dashboard's live "Try it" box
-# Local model for tagging (free, unlimited): install Ollama from ollama.com, then
-ollama pull qwen2.5:7b
+# Tagging runs through Claude Code: run_pipeline.py tag-export, answer the prompt files, then tag-import
 $env:YOUTUBE_API_KEY = "optional-key"
 ```
 
@@ -72,11 +69,9 @@ Log 2 to 3 cases where you rejected or corrected AI output in `data/golden/corre
 1. Push this folder to a public GitHub repo, **including `data/processed/` and `data/golden/`**
    (`data/raw/` stays out).
 2. share.streamlit.io > New app > pick the repo, main file `app.py`.
-3. App settings > Secrets: paste `GROQ_API_KEY = "..."` so the "Try it" tab can tag live text.
+3. No secrets are needed: the dashboard only reads the committed files.
 
 ## Model choice
 
-Everything is free. Tagging runs on your laptop with Ollama (`llm.provider: ollama`), so there is no daily limit;
-it needs about 8 GB of RAM and is slow on a laptop without a GPU (roughly a few hours for 3,000 posts; it resumes
-if stopped). The deployed dashboard's "Try it" box uses Groq's free tier (`llm.live_provider`), which a handful of
-mentor tests will not exhaust. To tag with Groq or Gemini instead, change `llm.provider` and set that key.
+Tagging was done through Claude Code (prompt files in `data/processed/cc_batches/`, answers validated on import:
+labels forced into the fixed list, quotes kept only if word-for-word). See docs/how_the_engine_works.md.

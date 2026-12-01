@@ -4,7 +4,7 @@ Only the dashboard is deployed. The pipeline (collect → prepare → tag → th
 tagging runs through Claude Code (see docs/how_the_engine_works.md) and the raw collection takes hours. The app reads the finished files in
 `data/processed/` and `data/golden/`, which are committed with the repo.
 
-**No API key or secret is needed.** The "Try it" tab is a keyless similarity search over the tagged posts.
+**No API key or secret is needed.**
 
 ## What must be in the deploy
 
@@ -69,10 +69,8 @@ Good enough for a recorded walkthrough or a live screen-share; no build step, no
 ## Post-deploy checks
 
 1. `GET /_stcore/health` returns `ok`.
-2. Overview tab shows 2,500 collected, 2,064 tagged, 945 relevant, 100% quotes verified.
-3. Quality tab shows the 20-item agreement table and the corrections list.
-4. Themes tab shows 12 clusters.
-5. Try it tab: on a host without Ollama it shows the explanation, not an error. Locally it tags text.
+2. Summary shows four finding cards and the ranked opportunities.
+3. The 8 questions, Opportunities, Bias, Method and Quality all open without errors.
 
 ## Refreshing the data later
 
