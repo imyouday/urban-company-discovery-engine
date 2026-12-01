@@ -30,6 +30,8 @@ $env:PYTHONIOENCODING='utf-8'
 
 ## Route A: Streamlit Community Cloud (free, public URL, easiest)
 
+Live app: **https://uc-discovery-growth-engine.streamlit.app** (Streamlit Community Cloud, Python 3.11, no secrets; redeploys on every push to `main`).
+
 Live repo: **https://github.com/imyouday/urban-company-discovery-engine** (public, branch `main`, app at `app.py`).
 
 1. share.streamlit.io → sign in with GitHub → **Create app** → *Deploy a public app from GitHub*.

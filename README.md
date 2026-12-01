@@ -1,5 +1,8 @@
 # UC Discovery Engine
 
+**Live dashboard:** https://uc-discovery-growth-engine.streamlit.app
+
+
 An AI discovery engine that reads public conversations about home services in India and finds out why
 Urban Company customers do or don't book again within 90 days. Built for Part 1 of the graduation project.
 
