@@ -61,7 +61,8 @@ def _predicate(token: str, r: pd.Series) -> bool:
     if token == "provider_informal":
         return r["provider_used"] in INFORMAL
     if token == "expectation_present":
-        return bool(r.get("post_service_expectation"))
+        v = r.get("post_service_expectation")
+        return isinstance(v, str) and bool(v.strip())  # NaN/None are truthy floats/objects; count text only
     key, _, val = token.partition(":")
     if key == "reason":
         return val in r["reason_codes"]

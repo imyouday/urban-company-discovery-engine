@@ -115,9 +115,10 @@ opportunity_areas:
     influence: 0.5
     rule: "reason:need_not_recurring"
   - id: post_service_void
-    name: Nothing happens after the job; expectations unmet
+    name: "After the job: support, fixes and follow-through unmet"
     step: UC considered
-    influence: 1.0
+    influence: 0.5                   # partly: warranty/refund handling is operations and excluded from the metric;
+                                     # the customer-side part is knowing what happens next and how to get help
     rule: "stage:post_service AND expectation_present"
   - id: landlord_absorbs
     name: Landlord or society handles repairs

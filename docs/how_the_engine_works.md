@@ -132,10 +132,13 @@ don't involve UC; where a provider is named, it's most often DIY (32) or a local
 - **Some YouTube searches pulled career videos** ("Is being an electrician worth it", plumber job interviews).
   These were correctly tagged not relevant, but they show the non-UC YouTube data is thinner than its raw count.
 - **Themes overlap** (silhouette 0.12).
-- **The top-scoring area needs a judgement call.** *Nothing happens after the job* (score 2.78, 263 posts) is
-  mostly people expecting warranty revisits, refunds or complaint follow-up. The metric excludes warranty claims
-  and refunds as bookings, but the expectation behind them may still affect whether people return. This is a
-  question for interviews, not something the engine can settle.
+- **Top area is scored at half influence.** *After the job: support, fixes and follow-through unmet* (133 posts,
+  score 0.63) is mostly people expecting warranty revisits, refunds or complaint follow-up. The metric excludes
+  warranty and refunded bookings and the brief rules out changing operations, so it scores at influence 0.5: only
+  the customer-side part (knowing what happens next, how to get help) counts. Next is *Unsure what the problem is
+  or who fixes it* (0.34 overall, and the top area inside reactive repairs at 1.9).
+- **Bug fixed 1 Dec:** posts with no stated expectation were counted as having one, which had doubled the top
+  area to 263 posts. Fixed in `analysis._predicate`.
 - **Public text is not the customer base.** The engine shows what people say and how often across sources, not
   the share of UC's customers who feel it. The survey and interviews test that.
 
