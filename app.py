@@ -117,7 +117,7 @@ def ranked(s: pd.Series, total: int | None = None, color: str = INK, top: int = 
         st.caption("Not enough posts for this view.")
         return
     tot, mx = total or int(s.sum()), s.max()
-    val = (lambda v: f"{v:.0f}%") if pct else (lambda v: f"{int(v)} {unit}")
+    val = (lambda v: f"{v:.0f}%") if pct else (lambda v: f"{int(v)} {unit if int(v) != 1 else unit[:-1]}")
     st.markdown("".join(
         f"<div class='rk'><div class='l'>{esc(lab(k))}</div><div class='b'><span style='width:{100 * v / mx:.0f}%;"
         f"background:{color}'></span></div><div class='v'>{val(v)}</div></div>" for k, v in s.items()),
@@ -222,7 +222,13 @@ st.markdown("<div class='hero'><div class='eyebrow'>Consumer growth · discovery
             "days of a completed core-category booking. Filters are in the sidebar (top left).</p></div>",
             unsafe_allow_html=True)
 VIEWS = ["Summary", "The 8 questions", "Opportunities", "Bias", "Method", "Quality"]
-view = st.segmented_control("Section", VIEWS, default=VIEWS[0], label_visibility="collapsed") or VIEWS[0]
+qp = st.query_params  # ?view=Quality&q=6 opens a section directly (shareable links)
+_v = qp.get("view", VIEWS[0]).replace("+", " ")
+view = st.segmented_control("Section", VIEWS, default=_v if _v in VIEWS else VIEWS[0],
+                            label_visibility="collapsed") or VIEWS[0]
+if qp.get("clean"):  # screenshot mode: no toolbar
+    st.markdown("<style>header, [data-testid='stToolbar'], [data-testid='stDecoration'] {display:none !important;}"
+                ".block-container {padding-top:1.2rem !important;}</style>", unsafe_allow_html=True)
 st.write("")
 
 # ================================================================== SUMMARY
@@ -259,7 +265,7 @@ if view == "Summary":
     st.markdown("".join(
         f"<div class='rk' style='grid-template-columns:40px 1fr 160px 200px'><div class='v' style='text-align:left;"
         f"font-weight:700;color:{INK}'>#{i}</div><div class='l'>{esc(SHORT.get(r['id'], r['area']))}</div>"
-        f"<div class='v'>{r['posts']} posts</div><div class='v'>{r['link'] if r['link'] == 'Too few to tell' else r['link'] + ' link to not returning'}</div></div>"
+        f"<div class='v'>{r['posts']} post{'s' if r['posts'] != 1 else ''}</div><div class='v'>{r['link'] if r['link'] == 'Too few to tell' else r['link'] + ' link to not returning'}</div></div>"
         for i, (_, r) in enumerate(sig.iterrows(), 1)), unsafe_allow_html=True)
     ex = opp[opp["influence"] == 0].sort_values("reach_all_%", ascending=False).head(2)
     st.write("")
@@ -272,7 +278,9 @@ if view == "Summary":
 elif view == "The 8 questions":
     QS = ["1. After the job", "2. Deciding it's needed", "3. Who they turn to", "4. Why or why not",
           "5. Outside the app", "6. Returners vs leavers", "7. By segment", "8. Unmet needs"]
-    qv = st.pills("Question", QS, default=QS[0], label_visibility="collapsed") or QS[0]
+    _q = qp.get("q", "1")
+    _qd = QS[int(_q) - 1] if _q.isdigit() and 1 <= int(_q) <= len(QS) else QS[0]
+    qv = st.pills("Question", QS, default=_qd, label_visibility="collapsed") or QS[0]
     st.write("")
 
     if qv == QS[0]:
@@ -424,14 +432,15 @@ elif view == "Opportunities":
                 unsafe_allow_html=True)
             c1, c2, c3 = st.columns(3)
             c1.markdown(f"<div class='k' style='font-size:.75rem;color:{MUTED};font-weight:600'>HOW OFTEN</div>"
-                        f"<div style='font-size:1.05rem;font-weight:600'>{r['posts']} posts</div>"
+                        f"<div style='font-size:1.05rem;font-weight:600'>{r['posts']} post{'s' if r['posts'] != 1 else ''}</div>"
                         f"<div style='font-size:.85rem;color:{MUTED}'>from {int(r['sources'])} of 4 sources</div>",
                         unsafe_allow_html=True)
             c2.markdown(f"<div class='k' style='font-size:.75rem;color:{MUTED};font-weight:600'>LINK TO NOT COMING "
                         f"BACK</div><div style='font-size:1.05rem;font-weight:600'>{r['link']}</div>"
                         f"<div style='font-size:.85rem;color:{MUTED}'>"
                         + (f"{r['gone']} of {r['said']} who say whether they booked again didn't"
-                           if r['said'] >= 5 else f"only {r['said']} of these posts say whether they booked again")
+                           if r['said'] >= 5 else ("none of these posts say whether they booked again" if r['said'] == 0
+                                                   else f"only {r['said']} of these posts say whether they booked again"))
                         + "</div>", unsafe_allow_html=True)
             c3.markdown(f"<div class='k' style='font-size:.75rem;color:{MUTED};font-weight:600'>CAN A PRODUCT MOVE "
                         f"IT?</div><div><span class='tag {cls}' style='font-size:.9rem'>{r['can']}</span></div>"

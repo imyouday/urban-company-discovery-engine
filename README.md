@@ -9,6 +9,12 @@ An AI-assisted discovery engine built on public conversations about home service
 &nbsp;
 [![Method](https://img.shields.io/badge/How%20it%20works-read-6E42E5?style=for-the-badge)](docs/how_the_engine_works.md)
 
+<br/><br/>
+
+<a href="https://uc-discovery-growth-engine.streamlit.app">
+  <img src="docs/screenshots/summary.png" alt="Dashboard summary: key findings and ranked opportunities" width="900"/>
+</a>
+
 </div>
 
 ---
@@ -43,6 +49,48 @@ This repo is **Part 1: discovery**. It doesn't propose a solution; it finds and 
 | + | Which opportunity areas could move the metric, compared side by side? | Opportunities |
 | + | How are the two biases in public data handled? | Bias |
 | + | How was quality checked? | Quality |
+
+---
+
+## A look inside
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>The 8 questions, one at a time</b><br/>
+      <sub>Each answer: a plain headline, counts, and real quotes linked to the source post.</sub><br/><br/>
+      <img src="docs/screenshots/question-1.png" alt="Question 1: what customers expect after the job"/>
+    </td>
+    <td width="50%" valign="top">
+      <b>What separates returners from leavers</b><br/>
+      <sub>Reasons each group gives, sorted by the gap between them.</sub><br/><br/>
+      <img src="docs/screenshots/question-6.png" alt="Question 6: returners vs leavers"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Opportunity areas, ranked in plain terms</b><br/>
+      <sub>How often it comes up, how strongly it's linked to not returning, and whether a product can move it.</sub><br/><br/>
+      <img src="docs/screenshots/opportunities.png" alt="Opportunity areas"/>
+    </td>
+    <td width="50%" valign="top">
+      <b>How the results can be trusted</b><br/>
+      <sub>Quote check, fixed labels, a blind hand-labelled sample, and every mistake caught and fixed.</sub><br/><br/>
+      <img src="docs/screenshots/quality.png" alt="Quality checks"/>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <b>Both biases in public data, handled</b><br/>
+      <sub>Complaints are over-represented; people who quietly leave leave no trace.</sub><br/><br/>
+      <img src="docs/screenshots/bias.png" alt="Bias handling" width="100%"/>
+    </td>
+  </tr>
+</table>
+
+> Tip: any section opens directly by link, e.g.
+> [`?view=Opportunities`](https://uc-discovery-growth-engine.streamlit.app/?view=Opportunities) or
+> [`?view=The+8+questions&q=6`](https://uc-discovery-growth-engine.streamlit.app/?view=The+8+questions&q=6).
 
 ---
 
